@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { PassFormat } from '@/types/pass';
-import { CreditCard, Ticket, UserCheck } from 'lucide-react';
+import { Ticket, UserCheck, CreditCard } from 'lucide-react';
 
 interface FormatSelectorProps {
   currentFormat: PassFormat;
@@ -11,13 +11,6 @@ interface FormatSelectorProps {
 
 export const FormatSelector: React.FC<FormatSelectorProps> = ({ currentFormat, onSelectFormat }) => {
   const formats: { id: PassFormat; label: string; ratio: string; desc: string; icon: React.ElementType }[] = [
-    {
-      id: 'builder-id',
-      label: 'VIP Builder ID',
-      ratio: '1080×1440',
-      desc: 'Festival VIP badge with lanyard & hologram seal',
-      icon: CreditCard,
-    },
     {
       id: 'boarding-pass',
       label: 'Boarding Pass',
@@ -28,9 +21,16 @@ export const FormatSelector: React.FC<FormatSelectorProps> = ({ currentFormat, o
     {
       id: 'pfp-frame',
       label: 'Profile Frame',
-      ratio: '1080×1080',
+      ratio: '1080×1440',
       desc: 'Square avatar frame with Goan arch ornament',
       icon: UserCheck,
+    },
+    {
+      id: 'builder-id',
+      label: 'VIP Builder ID',
+      ratio: '1080×1440',
+      desc: 'Festival VIP badge with lanyard & hologram seal',
+      icon: CreditCard,
     },
   ];
 
