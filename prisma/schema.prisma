@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Pass {
+  id             String    @id @default(uuid())
+  publicPassId   String    @unique
+  format         String    @default("builder-id")
+  fullName       String
+  role           String
+  builderTitle   String
+  shippingStatus String
+  xHandle        String?
+  linkedin       String?
+  github         String?
+  instagram      String?
+  email          String?
+  website        String?
+  location       String?
+  techStack      String?
+  teamDataJson   String?
+  publishedAt    DateTime  @default(now())
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
