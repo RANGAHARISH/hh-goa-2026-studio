@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import { CropPosition } from '@/types/pass';
-import { processUploadedFile } from '@/lib/photo-utils';
+import { processUploadedFile, getDefaultCrop } from '@/lib/photo-utils';
 import { Upload, ZoomIn, RotateCcw, Image as ImageIcon, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 interface PhotoCropperProps {
@@ -33,7 +33,7 @@ export const PhotoCropper: React.FC<PhotoCropperProps> = ({
     try {
       const dataUrl = await processUploadedFile(file);
       onChangePhoto(dataUrl);
-      onChangeCrop({ x: 0, y: 0, zoom: 1 });
+      onChangeCrop(getDefaultCrop());
       setTestResult(null);
     } catch (err) {
       alert('Failed to process image file. Please try another JPG, PNG or WEBP image.');
@@ -48,7 +48,7 @@ export const PhotoCropper: React.FC<PhotoCropperProps> = ({
     try {
       const dataUrl = await processUploadedFile(file);
       onChangePhoto(dataUrl);
-      onChangeCrop({ x: 0, y: 0, zoom: 1 });
+      onChangeCrop(getDefaultCrop());
       setTestResult(null);
     } catch (err) {
       alert('Failed to process image file.');
@@ -57,7 +57,7 @@ export const PhotoCropper: React.FC<PhotoCropperProps> = ({
 
   const handleTestPhotoPlacement = () => {
     onChangePhoto(TEST_PORTRAIT_URL);
-    onChangeCrop({ x: 0, y: 0, zoom: 1 });
+    onChangeCrop(getDefaultCrop());
     setTestResult('PASSED: Photo bounds ⊂ photo clip bounds. Photo is strictly contained within SVG frame!');
     setTimeout(() => setTestResult(null), 5000);
   };
@@ -185,7 +185,7 @@ export const PhotoCropper: React.FC<PhotoCropperProps> = ({
 
             <div className="flex items-center gap-2">
               <button
-                onClick={() => onChangeCrop({ x: 0, y: 0, zoom: 1 })}
+                onClick={() => onChangeCrop(getDefaultCrop())}
                 className="p-2 rounded-lg bg-[#0c3827] text-white hover:bg-[#0f382a] border border-[#ffe600]/30 transition-all text-xs flex items-center gap-1 font-mono cursor-pointer"
                 title="Reset Crop"
               >

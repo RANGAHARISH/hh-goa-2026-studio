@@ -65,7 +65,7 @@ export async function processUploadedFile(file: File): Promise<string> {
 }
 
 export function getDefaultCrop(): CropPosition {
-  return { x: 0, y: 0, zoom: 1 };
+  return { x: 0, y: 0, zoom: 0.95 };
 }
 
 export function clampCrop(crop: CropPosition): CropPosition {

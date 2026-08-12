@@ -4,7 +4,7 @@ import { clampCrop, getDefaultCrop } from '../src/lib/photo-utils';
 describe('Photo Crop Math', () => {
   it('returns default crop values', () => {
     const crop = getDefaultCrop();
-    expect(crop).toEqual({ x: 0, y: 0, zoom: 1 });
+    expect(crop).toEqual({ x: 0, y: 0, zoom: 0.95 });
   });
 
   it('clamps crop values within valid bounds', () => {
