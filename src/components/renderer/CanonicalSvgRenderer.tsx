@@ -13,32 +13,25 @@ interface CanonicalSvgRendererProps {
 }
 
 // =====================================================
-// EXACT pixel positions measured from card.png (1536x1024)
+// EXACT pixel positions for card.png (1536x1024 native coordinates)
 // =====================================================
-// Photo circle (decorative red/white zigzag border in bottom-right):
+// Photo circle center and radius inside the printed red/white zigzag ring:
 const PHOTO_CX = 1148;
 const PHOTO_CY = 770;
 const PHOTO_R = 145;
 
-// Form field value positions — right after each label on the dotted line
-// Row 1 (NAME): icon+label at ~195px, dotted line baseline ~345
-const NAME_X = 260;
+// Text field X coordinates (placed right on the dotted line AFTER each label):
+const NAME_X = 290;
+const TEAM_X = 350;
+const ROLE_X = 290;
+const STACK_X = 290;
+const FOCUS_X = 440;
+
+// Text field Y baselines (aligned perfectly with each printed row line):
 const NAME_Y = 345;
-
-// Row 2 (TEAM NAME): icon+label at ~290px, dotted line baseline ~415
-const TEAM_X = 330;
 const TEAM_Y = 415;
-
-// Row 3 (ROLE): icon+label at ~195px, dotted line baseline ~485
-const ROLE_X = 260;
 const ROLE_Y = 485;
-
-// Row 4 (STACK): icon+label at ~205px, dotted line baseline ~555
-const STACK_X = 260;
 const STACK_Y = 555;
-
-// Row 5 (FOCUS AREA / DOMAIN): icon+label at ~355px, dotted line baseline ~625
-const FOCUS_X = 400;
 const FOCUS_Y = 625;
 
 // Bottom social bar
@@ -84,50 +77,50 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
             .val-social { font-family: 'Space Mono', monospace; fill: #ffe600; }
           `}</style>
 
-          {/* Clip mask for circular photo frame */}
+          {/* Precise Clip mask for circular photo frame */}
           <clipPath id="photo-clip">
             <circle cx={PHOTO_CX} cy={PHOTO_CY} r={PHOTO_R} />
           </clipPath>
         </defs>
 
-        {/* ===== LAYER 1: Card Template Background ===== */}
+        {/* ===== LAYER 1: Background Template Image (1-to-1 viewBox mapping) ===== */}
         <image
           href="https://res.cloudinary.com/jpvad0av/image/upload/v1786553006/card.png"
           x="0" y="0" width={W} height={H}
-          preserveAspectRatio="xMidYMid slice"
+          preserveAspectRatio="none"
         />
 
         {/* ===== LAYER 2: Dynamic Text Values on Dotted Lines ===== */}
 
-        {/* NAME value */}
+        {/* 1. NAME value */}
         {fullName.trim() && (
           <text x={NAME_X} y={NAME_Y} className="val" fontSize="24" fontWeight="700">
             {fullName}
           </text>
         )}
 
-        {/* TEAM NAME value */}
+        {/* 2. TEAM NAME value */}
         {shippingStatus.trim() && (
           <text x={TEAM_X} y={TEAM_Y} className="val" fontSize="22" fontWeight="700">
             {shippingStatus}
           </text>
         )}
 
-        {/* ROLE value */}
+        {/* 3. ROLE value */}
         {role.trim() && (
           <text x={ROLE_X} y={ROLE_Y} className="val" fontSize="22" fontWeight="700">
             {role}
           </text>
         )}
 
-        {/* STACK value */}
+        {/* 4. STACK value */}
         {techStack.trim() && (
           <text x={STACK_X} y={STACK_Y} className="val" fontSize="22" fontWeight="700">
             {techStack.length > 28 ? techStack.slice(0, 28) + '…' : techStack}
           </text>
         )}
 
-        {/* FOCUS AREA / DOMAIN value */}
+        {/* 5. FOCUS AREA / DOMAIN value */}
         {builderTitle.trim() && (
           <text x={FOCUS_X} y={FOCUS_Y} className="val" fontSize="22" fontWeight="700">
             {builderTitle}
@@ -164,12 +157,12 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
             />
           ) : (
             <g clipPath="url(#photo-clip)" style={{ cursor: 'pointer' }}>
-              <rect x={PHOTO_CX - PHOTO_R} y={PHOTO_CY - PHOTO_R} width={PHOTO_R * 2} height={PHOTO_R * 2} fill="#1a3a2a" opacity="0.8" />
+              <rect x={PHOTO_CX - PHOTO_R} y={PHOTO_CY - PHOTO_R} width={PHOTO_R * 2} height={PHOTO_R * 2} fill="#1a3a2a" opacity="0.85" />
               <text x={PHOTO_CX} y={PHOTO_CY - 6} textAnchor="middle" fill="#ffe600" fontFamily="'Space Mono', monospace" fontSize="16" fontWeight="700">
                 TAP TO UPLOAD
               </text>
               <text x={PHOTO_CX} y={PHOTO_CY + 18} textAnchor="middle" fill="#fff" fontFamily="'Inter', sans-serif" fontSize="13" opacity="0.8">
-                Your photo here
+                Select image to upload
               </text>
             </g>
           )}
