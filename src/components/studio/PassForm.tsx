@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { PassData } from '@/types/pass';
-import { BUILDER_TITLES, getRandomTitle, getRandomShipping, generatePassId } from '@/lib/pass-id';
+import { getRandomShipping, generatePassId } from '@/lib/pass-id';
 import { User, RefreshCw, Dices } from 'lucide-react';
 
 interface PassFormProps {
@@ -21,7 +21,6 @@ export const PassForm: React.FC<PassFormProps> = ({ passData, onChangeField }) =
         <button
           type="button"
           onClick={() => {
-            onChangeField('builderTitle', getRandomTitle());
             onChangeField('shippingStatus', getRandomShipping());
             onChangeField('publicPassId', generatePassId());
           }}
@@ -94,49 +93,10 @@ export const PassForm: React.FC<PassFormProps> = ({ passData, onChangeField }) =
         />
       </div>
 
-      {/* Question 5: FOCUS AREA / DOMAIN */}
-      <div>
-        <label className="block text-xs font-mono text-[#ffe600] uppercase mb-1 font-bold flex items-center justify-between">
-          <span>5. FOCUS AREA / DOMAIN</span>
-          <button
-            type="button"
-            onClick={() => onChangeField('builderTitle', getRandomTitle())}
-            className="text-[10px] font-mono text-[#ff3b68] hover:underline flex items-center gap-1 lowercase cursor-pointer"
-          >
-            <RefreshCw className="w-2.5 h-2.5" /> spin
-          </button>
-        </label>
-        <input
-          type="text"
-          value={passData.builderTitle}
-          onChange={(e) => onChangeField('builderTitle', e.target.value)}
-          placeholder="e.g. AI Agents & Infra"
-          className="w-full bg-[#0c3827] border border-[#ffe600]/30 rounded-xl px-3.5 py-2.5 text-white placeholder-emerald-400/40 text-sm focus:outline-none focus:border-[#ffe600] transition-colors"
-        />
-      </div>
-
-      {/* Focus Area Chip Suggestions */}
-      <div className="flex flex-wrap gap-1.5 pt-1">
-        {BUILDER_TITLES.map((title) => (
-          <button
-            key={title}
-            type="button"
-            onClick={() => onChangeField('builderTitle', title)}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-mono transition-all border cursor-pointer ${
-              passData.builderTitle === title
-                ? 'bg-[#ffe600] text-[#0a231a] border-[#ffe600] font-bold'
-                : 'bg-[#0c3827]/70 text-emerald-200/80 border-[#ffe600]/20 hover:border-[#ffe600]/50'
-            }`}
-          >
-            {title}
-          </button>
-        ))}
-      </div>
-
       {/* Social Links Section */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#ffe600]/15">
         <div>
-          <span className="text-[11px] font-mono text-[#ffe600] block mb-1 font-bold uppercase">6. X (TWITTER)</span>
+          <span className="text-[11px] font-mono text-[#ffe600] block mb-1 font-bold uppercase">5. X (TWITTER)</span>
           <input
             type="text"
             value={passData.xHandle}
@@ -146,7 +106,7 @@ export const PassForm: React.FC<PassFormProps> = ({ passData, onChangeField }) =
           />
         </div>
         <div>
-          <span className="text-[11px] font-mono text-[#ffe600] block mb-1 font-bold uppercase">7. EMAIL</span>
+          <span className="text-[11px] font-mono text-[#ffe600] block mb-1 font-bold uppercase">6. EMAIL</span>
           <input
             type="text"
             value={passData.location}

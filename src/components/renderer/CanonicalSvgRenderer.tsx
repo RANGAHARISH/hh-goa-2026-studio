@@ -17,7 +17,7 @@ interface CanonicalSvgRendererProps {
 // =====================================================
 // Photo circle center and radius inside the printed red/white zigzag ring:
 const PHOTO_CX = 1148;
-const PHOTO_CY = 770;
+const PHOTO_CY = 785;
 const PHOTO_R = 145;
 
 // Text field X coordinates (placed right on the dotted line AFTER each label):
@@ -25,16 +25,14 @@ const NAME_X = 290;
 const TEAM_X = 350;
 const ROLE_X = 290;
 const STACK_X = 290;
-const FOCUS_X = 440;
 
-// Text field Y baselines (lowered +15px to sit directly ON TOP of each dotted line):
+// Text field Y baselines (aligned perfectly with each printed row line):
 const NAME_Y = 360;
 const TEAM_Y = 430;
-const ROLE_Y = 500;
-const STACK_Y = 570;
-const FOCUS_Y = 640;
+const ROLE_Y = 515;
+const STACK_Y = 585;
 
-// Bottom social bar (lowered +5px to sit directly on the social line):
+// Bottom social bar
 const SOCIAL_Y = 750;
 const TWITTER_X = 385;
 const EMAIL_X = 660;
@@ -44,7 +42,6 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
     const {
       fullName = '',
       role = '',
-      builderTitle = '',
       shippingStatus = '',
       photoUrl,
       cropPos,
@@ -117,13 +114,6 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
         {techStack.trim() && (
           <text x={STACK_X} y={STACK_Y} className="val" fontSize="22" fontWeight="700">
             {techStack.length > 28 ? techStack.slice(0, 28) + '…' : techStack}
-          </text>
-        )}
-
-        {/* 5. FOCUS AREA / DOMAIN value */}
-        {builderTitle.trim() && (
-          <text x={FOCUS_X} y={FOCUS_Y} className="val" fontSize="22" fontWeight="700">
-            {builderTitle}
           </text>
         )}
 
