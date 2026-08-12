@@ -25,7 +25,7 @@ export const PassForm: React.FC<PassFormProps> = ({ passData, onChangeField }) =
             onChangeField('shippingStatus', getRandomShipping());
             onChangeField('publicPassId', generatePassId());
           }}
-          className="flex items-center gap-1 text-xs font-mono text-[#ffe600] bg-[#ffe600]/10 hover:bg-[#ffe600]/20 px-2.5 py-1 rounded-lg border border-[#ffe600]/30 transition-all"
+          className="flex items-center gap-1 text-xs font-mono text-[#ffe600] bg-[#ffe600]/10 hover:bg-[#ffe600]/20 px-2.5 py-1 rounded-lg border border-[#ffe600]/30 transition-all cursor-pointer"
         >
           <Dices className="w-3.5 h-3.5" /> Randomize
         </button>
@@ -40,7 +40,7 @@ export const PassForm: React.FC<PassFormProps> = ({ passData, onChangeField }) =
           type="text"
           value={passData.fullName}
           onChange={(e) => onChangeField('fullName', e.target.value)}
-          placeholder="e.g. Madhavan Singh"
+          placeholder="e.g. Aarav Sharma"
           className="w-full bg-[#0c3827] border border-[#ffe600]/30 rounded-xl px-3.5 py-2.5 text-white placeholder-emerald-400/40 text-sm focus:outline-none focus:border-[#ffe600] transition-colors"
         />
       </div>
@@ -52,7 +52,7 @@ export const PassForm: React.FC<PassFormProps> = ({ passData, onChangeField }) =
           <button
             type="button"
             onClick={() => onChangeField('shippingStatus', getRandomShipping())}
-            className="text-[10px] font-mono text-[#ff3b68] hover:underline flex items-center gap-1 lowercase"
+            className="text-[10px] font-mono text-[#ff3b68] hover:underline flex items-center gap-1 lowercase cursor-pointer"
           >
             <RefreshCw className="w-2.5 h-2.5" /> spin
           </button>
@@ -61,7 +61,7 @@ export const PassForm: React.FC<PassFormProps> = ({ passData, onChangeField }) =
           type="text"
           value={passData.shippingStatus}
           onChange={(e) => onChangeField('shippingStatus', e.target.value)}
-          placeholder="e.g. Team Goa Builders"
+          placeholder="e.g. SolSurfers"
           className="w-full bg-[#0c3827] border border-[#ffe600]/30 rounded-xl px-3.5 py-2.5 text-white placeholder-emerald-400/40 text-sm focus:outline-none focus:border-[#ffe600] transition-colors"
         />
       </div>
@@ -75,7 +75,7 @@ export const PassForm: React.FC<PassFormProps> = ({ passData, onChangeField }) =
           type="text"
           value={passData.role}
           onChange={(e) => onChangeField('role', e.target.value)}
-          placeholder="e.g. Full Stack Developer"
+          placeholder="e.g. Protocol Architect"
           className="w-full bg-[#0c3827] border border-[#ffe600]/30 rounded-xl px-3.5 py-2.5 text-white placeholder-emerald-400/40 text-sm focus:outline-none focus:border-[#ffe600] transition-colors"
         />
       </div>
@@ -89,7 +89,7 @@ export const PassForm: React.FC<PassFormProps> = ({ passData, onChangeField }) =
           type="text"
           value={passData.techStack}
           onChange={(e) => onChangeField('techStack', e.target.value)}
-          placeholder="e.g. React.js, TypeScript, Rust"
+          placeholder="e.g. Next.js, Solana, Rust"
           className="w-full bg-[#0c3827] border border-[#ffe600]/30 rounded-xl px-3.5 py-2.5 text-white placeholder-emerald-400/40 text-sm focus:outline-none focus:border-[#ffe600] transition-colors"
         />
       </div>
@@ -101,7 +101,7 @@ export const PassForm: React.FC<PassFormProps> = ({ passData, onChangeField }) =
           <button
             type="button"
             onClick={() => onChangeField('builderTitle', getRandomTitle())}
-            className="text-[10px] font-mono text-[#ff3b68] hover:underline flex items-center gap-1 lowercase"
+            className="text-[10px] font-mono text-[#ff3b68] hover:underline flex items-center gap-1 lowercase cursor-pointer"
           >
             <RefreshCw className="w-2.5 h-2.5" /> spin
           </button>
@@ -110,19 +110,19 @@ export const PassForm: React.FC<PassFormProps> = ({ passData, onChangeField }) =
           type="text"
           value={passData.builderTitle}
           onChange={(e) => onChangeField('builderTitle', e.target.value)}
-          placeholder="e.g. AI/ML, DeFi, DevTools"
+          placeholder="e.g. AI Agents & Infra"
           className="w-full bg-[#0c3827] border border-[#ffe600]/30 rounded-xl px-3.5 py-2.5 text-white placeholder-emerald-400/40 text-sm focus:outline-none focus:border-[#ffe600] transition-colors"
         />
       </div>
 
       {/* Focus Area Chip Suggestions */}
       <div className="flex flex-wrap gap-1.5 pt-1">
-        {BUILDER_TITLES.slice(0, 5).map((title) => (
+        {BUILDER_TITLES.map((title) => (
           <button
             key={title}
             type="button"
             onClick={() => onChangeField('builderTitle', title)}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-mono transition-all border ${
+            className={`px-2.5 py-1 rounded-lg text-[11px] font-mono transition-all border cursor-pointer ${
               passData.builderTitle === title
                 ? 'bg-[#ffe600] text-[#0a231a] border-[#ffe600] font-bold'
                 : 'bg-[#0c3827]/70 text-emerald-200/80 border-[#ffe600]/20 hover:border-[#ffe600]/50'
@@ -141,7 +141,7 @@ export const PassForm: React.FC<PassFormProps> = ({ passData, onChangeField }) =
             type="text"
             value={passData.xHandle}
             onChange={(e) => onChangeField('xHandle', e.target.value)}
-            placeholder="e.g. @madhavan_goa"
+            placeholder="e.g. @aarav_builds"
             className="w-full bg-[#0c3827] border border-[#ffe600]/20 rounded-xl px-3 py-2 text-white placeholder-emerald-400/40 text-xs focus:outline-none focus:border-[#ffe600]"
           />
         </div>
@@ -151,7 +151,7 @@ export const PassForm: React.FC<PassFormProps> = ({ passData, onChangeField }) =
             type="text"
             value={passData.location}
             onChange={(e) => onChangeField('location', e.target.value)}
-            placeholder="e.g. builder@hackerhouse.goa"
+            placeholder="e.g. aarav@hackerhouse.dev"
             className="w-full bg-[#0c3827] border border-[#ffe600]/20 rounded-xl px-3 py-2 text-white placeholder-emerald-400/40 text-xs focus:outline-none focus:border-[#ffe600]"
           />
         </div>

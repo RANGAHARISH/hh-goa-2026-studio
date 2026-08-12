@@ -22,33 +22,25 @@ export function isValidPassId(id: string): boolean {
 }
 
 export const BUILDER_TITLES = [
-  'Wave Rider',
-  'Cache Raider',
-  'Terminal Surfer',
-  'Deployment Sadhu',
-  'Binary Beachcomber',
-  'Coconut Courier',
-  'Night Champion',
-  'Harbor Hopper',
-  'Comfort Coder',
-  'Palm Pilot',
-  'Sunset Hacker',
-  'Chai Craftsman',
-  'Monsoon Architect',
-  'Vagator Voyager'
+  'AI / ML Agents',
+  'DeFi Infrastructure',
+  'Zero-Knowledge Proofs',
+  'Web3 Protocols',
+  'DevTools & Infra',
+  'Cybersecurity & Auth',
+  'Consumer Crypto',
+  'Full Stack Systems'
 ] as const;
 
 export const SHIPPING_STATUSES = [
-  'a beach-ready API',
-  'cold brew & clean code',
-  'open source waves',
-  'deadlines in paradise',
-  'zero-dependency chaos',
-  'a tropical tan & working build',
-  'the next big protocol',
-  'chai-fueled commits',
-  'an MVP before sunset',
-  'async microservices by the sea'
+  'SolSurfers',
+  'GoaDevs',
+  'ByteBrains',
+  'CyberPirates',
+  'AlphaSquad',
+  'CodeCraft',
+  'SunHackers',
+  'TerminalTitans'
 ] as const;
 
 export function getRandomTitle(): string {
@@ -72,8 +64,8 @@ export function getDeterministicTitle(passId: string): string {
 }
 
 export function calculateClearance(builderTitle: string): 'BUILDER' | 'CORE ARCHITECT' | 'PROTOCOL SURFER' | 'SHIPPING VIP' {
-  if (builderTitle.includes('Architect') || builderTitle.includes('Sadhu')) return 'CORE ARCHITECT';
-  if (builderTitle.includes('Surfer') || builderTitle.includes('Voyager')) return 'PROTOCOL SURFER';
-  if (builderTitle.includes('Champion') || builderTitle.includes('Wizard')) return 'SHIPPING VIP';
+  if (builderTitle.includes('Infra') || builderTitle.includes('Proofs')) return 'CORE ARCHITECT';
+  if (builderTitle.includes('Protocols') || builderTitle.includes('DeFi')) return 'PROTOCOL SURFER';
+  if (builderTitle.includes('AI') || builderTitle.includes('DevTools')) return 'SHIPPING VIP';
   return 'BUILDER';
 }
