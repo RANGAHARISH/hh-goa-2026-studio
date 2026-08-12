@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { PassData, PassFormat, CropPosition } from '@/types/pass';
+import { PassData, PassFormat } from '@/types/pass';
 import { generatePassId } from '@/lib/pass-id';
 import { StudioHeader } from '@/components/studio/StudioHeader';
 import { StudioHero } from '@/components/studio/StudioHero';
@@ -29,7 +29,7 @@ const INITIAL_PASS_DATA: PassData = {
   techStack: '',
   beachBagItems: [],
   photoUrl: '',
-  cropPos: { x: 0, y: 0, zoom: 1 },
+  cropPos: { x: 0, y: 0, zoom: 0.95 },
   isGenerated: false,
   issuedAt: '28-31 OCT 2026',
   rarityTier: 'LEGENDARY',
@@ -90,8 +90,7 @@ export default function PassStudioPage() {
   };
 
   const handleTriggerStamp = () => {
-    setShowStampAnimation(true);
-    setTimeout(() => setShowStampAnimation(false), 2000);
+    setShowStampAnimation(true); // Stamp stays permanently on card for high-res PNG download
   };
 
   return (

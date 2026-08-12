@@ -25,7 +25,7 @@ const NAME_X = 290;
 const TEAM_X = 350;
 const ROLE_X = 290;
 const STACK_X = 290;
-const FOCUS_X = 440;
+const FOCUS_X = 490; // Shifted right so it starts AFTER "FOCUS AREA / DOMAIN" label
 
 // Text field Y baselines (aligned perfectly with each printed row line):
 const NAME_Y = 360;
@@ -76,13 +76,13 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
             .val { font-family: 'Inter', system-ui, sans-serif; fill: #1a0800; }
             .val-social { font-family: 'Space Mono', monospace; fill: #ffe600; }
             @keyframes stampSlam {
-              0% { transform: scale(3) rotate(-25deg); opacity: 0; }
-              70% { transform: scale(0.95) rotate(-12deg); opacity: 1; }
-              100% { transform: scale(1) rotate(-15deg); opacity: 1; }
+              0% { transform: scale(2.5) rotate(-35deg); opacity: 0; }
+              70% { transform: scale(0.95) rotate(-10deg); opacity: 1; }
+              100% { transform: scale(1) rotate(-12deg); opacity: 1; }
             }
             .animate-stamp-slam {
-              transform-origin: 768px 512px;
-              animation: stampSlam 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+              transform-origin: 1370px 840px;
+              animation: stampSlam 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
             }
           `}</style>
 
@@ -129,7 +129,7 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
           </text>
         )}
 
-        {/* 5. FOCUS AREA / DOMAIN value (beside printed label) */}
+        {/* 5. FOCUS AREA / DOMAIN value (starts after "FOCUS AREA / DOMAIN" label) */}
         {builderTitle.trim() && (
           <text x={FOCUS_X} y={FOCUS_Y} className="val" fontSize="22" fontWeight="700">
             {builderTitle}
@@ -177,31 +177,31 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
           )}
         </g>
 
-        {/* ===== LAYER 4: VERIFIED BUILDER 2026 PASS STAMP ANIMATION ===== */}
+        {/* ===== LAYER 4: PERMANENT STAMP BESIDE PROFILE PHOTO ===== */}
         {showStampAnimation && (
           <g id="official-verified-stamp" className="animate-stamp-slam">
-            <g transform="translate(680, 420) rotate(-15)">
-              {/* Outer Double Stamp Ring */}
-              <circle cx="0" cy="0" r="145" fill="none" stroke="#ff3b68" strokeWidth="8" opacity="0.9" />
-              <circle cx="0" cy="0" r="135" fill="none" stroke="#ffe600" strokeWidth="3" strokeDasharray="8 5" opacity="0.85" />
+            <g transform="translate(1370, 840) rotate(-12)">
+              {/* Outer Circular Double Stamp Ring */}
+              <circle cx="0" cy="0" r="115" fill="none" stroke="#ff3b68" strokeWidth="7" opacity="0.95" />
+              <circle cx="0" cy="0" r="105" fill="none" stroke="#ffe600" strokeWidth="3" strokeDasharray="7 4" opacity="0.9" />
               
               {/* Inner Stamp Fill Backdrop */}
-              <circle cx="0" cy="0" r="130" fill="#071b14" opacity="0.85" />
+              <circle cx="0" cy="0" r="100" fill="#071b14" opacity="0.92" />
 
-              {/* Verified Badge Icon */}
+              {/* Verified Star Badge */}
               <path
-                d="M 0 -70 L 15 -40 L 48 -40 L 22 -18 L 32 15 L 0 -8 L -32 15 L -22 -18 L -48 -40 L -15 -40 Z"
+                d="M 0 -55 L 12 -30 L 38 -30 L 17 -14 L 25 12 L 0 -6 L -25 12 L -17 -14 L -38 -30 L -12 -30 Z"
                 fill="#ffe600"
               />
 
               {/* Stamp Text */}
-              <text x="0" y="-10" textAnchor="middle" fill="#ffffff" fontFamily="'Inter', sans-serif" fontSize="22" fontWeight="900" letterSpacing="2">
+              <text x="0" y="-8" textAnchor="middle" fill="#ffffff" fontFamily="'Inter', sans-serif" fontSize="17" fontWeight="900" letterSpacing="1.5">
                 VERIFIED
               </text>
-              <text x="0" y="20" textAnchor="middle" fill="#ffe600" fontFamily="'Space Mono', monospace" fontSize="24" fontWeight="800" letterSpacing="1">
+              <text x="0" y="16" textAnchor="middle" fill="#ffe600" fontFamily="'Space Mono', monospace" fontSize="18" fontWeight="800" letterSpacing="1">
                 BUILDER 2026
               </text>
-              <text x="0" y="48" textAnchor="middle" fill="#ff3b68" fontFamily="'Inter', sans-serif" fontSize="18" fontWeight="800" letterSpacing="3">
+              <text x="0" y="38" textAnchor="middle" fill="#ff3b68" fontFamily="'Inter', sans-serif" fontSize="14" fontWeight="800" letterSpacing="2">
                 ★ OFFICIAL PASS ★
               </text>
             </g>
