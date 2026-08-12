@@ -30,16 +30,16 @@ export const StudioHero: React.FC<StudioHeroProps> = ({ onNavigateToStudio }) =>
         <div className="absolute inset-0 bg-gradient-to-b from-[#052e1b]/80 via-[#052e1b]/60 to-[#052e1b]" />
       </div>
 
-      {/* Main Foreground Content (Image 1 Title with Top Header Strip Cropped Out) */}
+      {/* Main Foreground Content (Image 1 Title with Header & Bottom Artifacts Cropped Out) */}
       <div className="relative z-10 max-w-5xl mx-auto text-center space-y-4 my-auto pt-2">
-        {/* Foreground Hacker House Title Image with Top Header Bar Removed via Clip-Path */}
+        {/* Foreground Hacker House Title Image with Top Header Bar and Bottom Line Artifacts Removed via Clip-Path */}
         <div className="relative inline-block w-full max-w-4xl mx-auto overflow-hidden">
           <img
             src="https://res.cloudinary.com/jpvad0av/image/upload/v1786528063/Screenshot_2026-08-12_143554.png"
             alt="Hacker House Goa 2026"
             className="w-full h-auto object-contain drop-shadow-[0_15px_40px_rgba(0,0,0,0.9)] transition-transform duration-300 hover:scale-[1.01] -mt-[14%] clip-top-header"
             style={{
-              clipPath: 'inset(18% 0 0 0)',
+              clipPath: 'inset(18% 0 12% 0)',
             }}
           />
         </div>
