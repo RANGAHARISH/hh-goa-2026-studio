@@ -18,7 +18,7 @@ export const StudioHero: React.FC<StudioHeroProps> = ({ onNavigateToStudio }) =>
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#052e1b] min-h-[80vh] flex flex-col justify-between py-10 px-4 sm:px-8 border-b border-[#ffe600]/20 select-none">
+    <section className="relative overflow-hidden bg-[#052e1b] min-h-[75vh] flex flex-col justify-between py-8 px-4 sm:px-8 border-b border-[#ffe600]/20 select-none">
       {/* Dull Blended Goa Beach Vector Background Image (Image 2) */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <img
@@ -30,19 +30,22 @@ export const StudioHero: React.FC<StudioHeroProps> = ({ onNavigateToStudio }) =>
         <div className="absolute inset-0 bg-gradient-to-b from-[#052e1b]/80 via-[#052e1b]/60 to-[#052e1b]" />
       </div>
 
-      {/* Main Foreground Content (Image 1 in Front) */}
-      <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6 my-auto pt-4">
-        {/* Prominent Foreground Hacker House Title Image */}
-        <div className="relative inline-block w-full max-w-4xl mx-auto">
+      {/* Main Foreground Content (Image 1 Title with Top Header Strip Cropped Out) */}
+      <div className="relative z-10 max-w-5xl mx-auto text-center space-y-4 my-auto pt-2">
+        {/* Foreground Hacker House Title Image with Top Header Bar Removed via Clip-Path */}
+        <div className="relative inline-block w-full max-w-4xl mx-auto overflow-hidden">
           <img
             src="https://res.cloudinary.com/jpvad0av/image/upload/v1786528063/Screenshot_2026-08-12_143554.png"
             alt="Hacker House Goa 2026"
-            className="w-full h-auto object-contain drop-shadow-[0_15px_40px_rgba(0,0,0,0.9)] transition-transform duration-300 hover:scale-[1.01]"
+            className="w-full h-auto object-contain drop-shadow-[0_15px_40px_rgba(0,0,0,0.9)] transition-transform duration-300 hover:scale-[1.01] -mt-[14%] clip-top-header"
+            style={{
+              clipPath: 'inset(18% 0 0 0)',
+            }}
           />
         </div>
 
         {/* Action Buttons Row under Hero */}
-        <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+        <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
           <a
             href="https://hhgoa.com"
             target="_blank"
