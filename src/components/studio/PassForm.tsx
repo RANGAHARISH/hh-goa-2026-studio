@@ -93,10 +93,24 @@ export const PassForm: React.FC<PassFormProps> = ({ passData, onChangeField }) =
         />
       </div>
 
+      {/* Question 5: FOCUS AREA / DOMAIN */}
+      <div>
+        <label className="block text-xs font-mono text-[#ffe600] uppercase mb-1 font-bold">
+          5. FOCUS AREA / DOMAIN
+        </label>
+        <input
+          type="text"
+          value={passData.builderTitle}
+          onChange={(e) => onChangeField('builderTitle', e.target.value)}
+          placeholder="e.g. AI Agents & Infra"
+          className="w-full bg-[#0c3827] border border-[#ffe600]/30 rounded-xl px-3.5 py-2.5 text-white placeholder-emerald-400/40 text-sm focus:outline-none focus:border-[#ffe600] transition-colors"
+        />
+      </div>
+
       {/* Social Links Section */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#ffe600]/15">
         <div>
-          <span className="text-[11px] font-mono text-[#ffe600] block mb-1 font-bold uppercase">5. X (TWITTER)</span>
+          <span className="text-[11px] font-mono text-[#ffe600] block mb-1 font-bold uppercase">6. X (TWITTER)</span>
           <input
             type="text"
             value={passData.xHandle}
@@ -106,7 +120,7 @@ export const PassForm: React.FC<PassFormProps> = ({ passData, onChangeField }) =
           />
         </div>
         <div>
-          <span className="text-[11px] font-mono text-[#ffe600] block mb-1 font-bold uppercase">6. EMAIL</span>
+          <span className="text-[11px] font-mono text-[#ffe600] block mb-1 font-bold uppercase">7. EMAIL</span>
           <input
             type="text"
             value={passData.location}

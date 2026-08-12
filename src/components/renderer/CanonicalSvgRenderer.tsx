@@ -25,23 +25,26 @@ const NAME_X = 290;
 const TEAM_X = 350;
 const ROLE_X = 290;
 const STACK_X = 290;
+const FOCUS_X = 440;
 
 // Text field Y baselines (aligned perfectly with each printed row line):
 const NAME_Y = 360;
 const TEAM_Y = 430;
 const ROLE_Y = 515;
 const STACK_Y = 585;
+const FOCUS_Y = 655;
 
-// Bottom social bar (user input positions)
-const SOCIAL_Y = 745;
-const TWITTER_X = 245;
-const EMAIL_X = 520;
+// Bottom social bar
+const SOCIAL_Y = 750;
+const TWITTER_X = 385;
+const EMAIL_X = 660;
 
 export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRendererProps>(
-  ({ passData, mouseX = 0, mouseY = 0, onTriggerPhotoUpload }, ref) => {
+  ({ passData, mouseX = 0, mouseY = 0, showStampAnimation = false, onTriggerPhotoUpload }, ref) => {
     const {
       fullName = '',
       role = '',
+      builderTitle = '',
       shippingStatus = '',
       photoUrl,
       cropPos,
@@ -64,7 +67,7 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
         xmlns="http://www.w3.org/2000/svg"
         xmlnsXlink="http://www.w3.org/1999/xlink"
         viewBox={`0 0 ${W} ${H}`}
-        className="w-full h-auto drop-shadow-2xl select-none rounded-xl overflow-hidden"
+        className="w-full h-auto drop-shadow-2xl select-none rounded-xl overflow-hidden relative"
         style={{ backgroundColor: '#071b14' }}
       >
         <defs>
@@ -72,6 +75,15 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
             @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap');
             .val { font-family: 'Inter', system-ui, sans-serif; fill: #1a0800; }
             .val-social { font-family: 'Space Mono', monospace; fill: #ffe600; }
+            @keyframes stampSlam {
+              0% { transform: scale(3) rotate(-25deg); opacity: 0; }
+              70% { transform: scale(0.95) rotate(-12deg); opacity: 1; }
+              100% { transform: scale(1) rotate(-15deg); opacity: 1; }
+            }
+            .animate-stamp-slam {
+              transform-origin: 768px 512px;
+              animation: stampSlam 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            }
           `}</style>
 
           {/* Precise Clip mask for circular photo frame */}
@@ -80,23 +92,12 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
           </clipPath>
         </defs>
 
-        {/* ===== LAYER 1: Background Template Image ===== */}
+        {/* ===== LAYER 1: Background Template Image (1-to-1 viewBox mapping) ===== */}
         <image
           href="https://res.cloudinary.com/jpvad0av/image/upload/v1786553006/card.png"
           x="0" y="0" width={W} height={H}
           preserveAspectRatio="none"
         />
-
-        {/* ===== COVER PATCHES: Erase Unused Printed Text from Background Image ===== */}
-
-        {/* Erase printed FOCUS AREA / DOMAIN row from parchment background */}
-        <rect x="120" y="605" width="460" height="55" fill="#f2e4c2" />
-
-        {/* Erase unused social labels (INSTAGRAM, LINKEDIN, GITHUB) */}
-        <rect x="210" y="765" width="220" height="115" fill="#071b14" />
-
-        {/* Erase unused WEBSITE / PORTFOLIO label */}
-        <rect x="480" y="765" width="260" height="115" fill="#071b14" />
 
         {/* ===== LAYER 2: Dynamic Text Values on Dotted Lines ===== */}
 
@@ -128,26 +129,25 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
           </text>
         )}
 
-        {/* X (TWITTER) USERNAME replacing printed label */}
-        {xHandle.trim() && (
-          <g id="x-social-replaced">
-            {/* Erase printed X (TWITTER) text */}
-            <rect x="240" y="725" width="130" height="30" fill="#071b14" />
-            <text x={TWITTER_X} y={SOCIAL_Y} className="val-social" fontSize="16" fontWeight="700">
-              @{xHandle.replace('@', '')}
-            </text>
-          </g>
+        {/* 5. FOCUS AREA / DOMAIN value (beside printed label) */}
+        {builderTitle.trim() && (
+          <text x={FOCUS_X} y={FOCUS_Y} className="val" fontSize="22" fontWeight="700">
+            {builderTitle}
+          </text>
         )}
 
-        {/* EMAIL replacing printed label */}
+        {/* X (TWITTER) handle */}
+        {xHandle.trim() && (
+          <text x={TWITTER_X} y={SOCIAL_Y} className="val-social" fontSize="16" fontWeight="700">
+            @{xHandle.replace('@', '')}
+          </text>
+        )}
+
+        {/* EMAIL */}
         {location.trim() && (
-          <g id="email-replaced">
-            {/* Erase printed EMAIL text */}
-            <rect x="420" y="725" width="120" height="30" fill="#071b14" />
-            <text x={EMAIL_X} y={SOCIAL_Y} className="val-social" fontSize="16" fontWeight="700">
-              {location}
-            </text>
-          </g>
+          <text x={EMAIL_X} y={SOCIAL_Y} className="val-social" fontSize="16" fontWeight="700">
+            {location}
+          </text>
         )}
 
         {/* ===== LAYER 3: Photo in Circular Frame ===== */}
@@ -177,7 +177,38 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
           )}
         </g>
 
-        {/* ===== LAYER 4: Holographic Foil ===== */}
+        {/* ===== LAYER 4: VERIFIED BUILDER 2026 PASS STAMP ANIMATION ===== */}
+        {showStampAnimation && (
+          <g id="official-verified-stamp" className="animate-stamp-slam">
+            <g transform="translate(680, 420) rotate(-15)">
+              {/* Outer Double Stamp Ring */}
+              <circle cx="0" cy="0" r="145" fill="none" stroke="#ff3b68" strokeWidth="8" opacity="0.9" />
+              <circle cx="0" cy="0" r="135" fill="none" stroke="#ffe600" strokeWidth="3" strokeDasharray="8 5" opacity="0.85" />
+              
+              {/* Inner Stamp Fill Backdrop */}
+              <circle cx="0" cy="0" r="130" fill="#071b14" opacity="0.85" />
+
+              {/* Verified Badge Icon */}
+              <path
+                d="M 0 -70 L 15 -40 L 48 -40 L 22 -18 L 32 15 L 0 -8 L -32 15 L -22 -18 L -48 -40 L -15 -40 Z"
+                fill="#ffe600"
+              />
+
+              {/* Stamp Text */}
+              <text x="0" y="-10" textAnchor="middle" fill="#ffffff" fontFamily="'Inter', sans-serif" fontSize="22" fontWeight="900" letterSpacing="2">
+                VERIFIED
+              </text>
+              <text x="0" y="20" textAnchor="middle" fill="#ffe600" fontFamily="'Space Mono', monospace" fontSize="24" fontWeight="800" letterSpacing="1">
+                BUILDER 2026
+              </text>
+              <text x="0" y="48" textAnchor="middle" fill="#ff3b68" fontFamily="'Inter', sans-serif" fontSize="18" fontWeight="800" letterSpacing="3">
+                ★ OFFICIAL PASS ★
+              </text>
+            </g>
+          </g>
+        )}
+
+        {/* ===== LAYER 5: Holographic Foil ===== */}
         <HolographicFoil width={W} height={H} mouseX={mouseX} mouseY={mouseY} idSuffix="card-holo" />
       </svg>
     );
