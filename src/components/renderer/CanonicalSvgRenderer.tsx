@@ -3,8 +3,6 @@
 import React, { forwardRef } from 'react';
 import { PassData } from '@/types/pass';
 import { HolographicFoil } from './HolographicFoil';
-import { QrCodeSvg } from './QrCodeSvg';
-import { Camera } from 'lucide-react';
 
 interface CanonicalSvgRendererProps {
   passData: PassData;
@@ -21,7 +19,6 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
       role = '',
       builderTitle = '',
       shippingStatus = '',
-      publicPassId = 'HHGOA-2026-7757',
       photoUrl,
       cropPos,
       xHandle = '',
@@ -30,28 +27,28 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
       beachBagItems = [],
     } = passData;
 
-    const passUrl = `https://hhgoa.com/pass?id=${publicPassId}`;
-
-    const displayName = fullName.trim() ? fullName.toUpperCase() : 'YOUR NAME';
-    const displayRole = role.trim() ? role.toUpperCase() : 'YOUR ROLE';
-    const displayTitle = builderTitle.trim() ? builderTitle : 'YOUR TITLE';
-    const displayShipping = shippingStatus.trim() ? shippingStatus : 'a beach-ready API';
-    const displayXHandle = xHandle.trim() ? `@${xHandle.replace('@', '')}` : '@YOURHANDLE';
-    const displayLocation = location.trim() ? location : 'Goa, India';
-    const displayTechStack = techStack.trim() ? techStack : 'React.js, TypeScript, Rust';
-
-    const item1 = beachBagItems[0] || 'Coconut';
-    const item2 = beachBagItems[1] || 'VS Code';
-    const item3 = beachBagItems[2] || 'Lo-Fi Beats';
+    const displayName = fullName.trim() ? fullName.toUpperCase() : '';
+    const displayRole = role.trim() ? role : '';
+    const displayTitle = builderTitle.trim() ? builderTitle : '';
+    const displayShipping = shippingStatus.trim() ? shippingStatus : '';
+    const displayXHandle = xHandle.trim() ? `@${xHandle.replace('@', '')}` : '';
+    const displayLocation = location.trim() ? location : '';
+    const displayTechStack = techStack.trim() ? techStack : '';
 
     // Compute Crop Image Transform
     const cropScale = cropPos?.zoom || 1;
-    const cropOffsetX = ((cropPos?.x || 0) / 100) * 200;
-    const cropOffsetY = ((cropPos?.y || 0) / 100) * 200;
+    const cropOffsetX = ((cropPos?.x || 0) / 100) * 140;
+    const cropOffsetY = ((cropPos?.y || 0) / 100) * 140;
 
     // Native Dimensions of card.png: 1536 x 1024
     const width = 1536;
     const height = 1024;
+
+    // Exact circular photo frame position on card.png:
+    // Center: (1075, 780), Radius: 130
+    const photoCx = 1075;
+    const photoCy = 780;
+    const photoR = 130;
 
     return (
       <svg
@@ -69,14 +66,14 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
             .font-sans { font-family: 'Inter', system-ui, sans-serif; }
           `}</style>
 
-          {/* Precise Photo ClipPath for card.png circular frame (cx=490, cy=460, r=210) */}
+          {/* Precise Photo ClipPath matching the card.png circular frame */}
           <clipPath id="photo-clip-card">
-            <circle cx="490" cy="460" r="210" />
+            <circle cx={photoCx} cy={photoCy} r={photoR} />
           </clipPath>
         </defs>
 
         {/* ------------------------------------------------------------------- */}
-        {/* NEW CLOUDINARY CARD TEMPLATE (1536 x 1024)                          */}
+        {/* CARD TEMPLATE (1536 x 1024)                                         */}
         {/* ------------------------------------------------------------------- */}
         <g id="card-template">
           {/* Background Card Template Image */}
@@ -87,98 +84,92 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
             preserveAspectRatio="none"
           />
 
-          {/* Photo Area inside SVG Group with clipPath */}
+          {/* Photo Area — precisely aligned to the circular frame on the card */}
           <g id="photo-area" className="cursor-pointer" onClick={onTriggerPhotoUpload}>
             {photoUrl ? (
               <image
                 id="user-photo"
                 href={photoUrl}
-                x="280"
-                y="250"
-                width="420"
-                height="420"
+                x={photoCx - photoR}
+                y={photoCy - photoR}
+                width={photoR * 2}
+                height={photoR * 2}
                 clipPath="url(#photo-clip-card)"
-                preserveAspectRatio="xMidYMin slice"
+                preserveAspectRatio="xMidYMid slice"
                 transform={`translate(${cropOffsetX}, ${cropOffsetY}) scale(${cropScale})`}
-                style={{ transformOrigin: '490px 460px' }}
+                style={{ transformOrigin: `${photoCx}px ${photoCy}px` }}
               />
             ) : (
-              <g clipPath="url(#photo-clip-card)">
-                <rect x="280" y="250" width="420" height="420" fill="#0c3827" />
-                <text x="490" y="445" textAnchor="middle" fill="#ffe600" className="font-mono" fontSize="24" fontWeight="700">
-                  NO PHOTO UPLOADED
+              <g clipPath="url(#photo-clip-card)" className="cursor-pointer">
+                <rect x={photoCx - photoR} y={photoCy - photoR} width={photoR * 2} height={photoR * 2} fill="#1a3a2a" opacity="0.85" />
+                <text x={photoCx} y={photoCy - 10} textAnchor="middle" fill="#ffe600" className="font-mono" fontSize="18" fontWeight="700">
+                  TAP TO UPLOAD
                 </text>
-                <text x="490" y="485" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="18">
-                  Click to upload photo
+                <text x={photoCx} y={photoCy + 18} textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="14" opacity="0.8">
+                  Your photo here
                 </text>
               </g>
             )}
 
-            {/* Direct Upload Photo Button Badge on Frame */}
-            <g id="upload-badge" transform="translate(490, 640)">
-              <rect x="-90" y="-22" width="180" height="44" rx="22" fill="#ffe600" stroke="#052e1b" strokeWidth="3" />
-              <text x="0" y="6" textAnchor="middle" fill="#052e1b" className="font-mono" fontSize="15" fontWeight="800">
-                📷 UPLOAD PHOTO
+            {/* Upload Photo Badge below the circular frame */}
+            <g id="upload-badge" transform={`translate(${photoCx}, ${photoCy + photoR + 20})`}>
+              <rect x="-75" y="-16" width="150" height="32" rx="16" fill="#ffe600" stroke="#052e1b" strokeWidth="2" />
+              <text x="0" y="5" textAnchor="middle" fill="#052e1b" className="font-mono" fontSize="13" fontWeight="800">
+                📷 UPLOAD PIC
               </text>
             </g>
           </g>
 
-          {/* Dynamic Name Banner Overlay */}
-          <text id="field-name" x="490" y="740" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="36" fontWeight="800" letterSpacing="2">
-            {displayName}
-          </text>
+          {/* ---- Dynamic Text Fields aligned to the card's form areas ---- */}
 
-          {/* Role Sub-Pill Overlay */}
-          <text id="field-role" x="490" y="795" textAnchor="middle" fill="#052e1b" className="font-mono" fontSize="20" fontWeight="800" letterSpacing="2">
-            ⚡ {displayRole} ⚡
-          </text>
-
-          {/* Right Side Stats Column Overlay */}
-          <g id="right-column-stats">
-            {/* Builder Class Title */}
-            <text id="field-builder-title" x="1080" y="320" fill="#052e1b" className="font-serif" fontSize="24" fontWeight="800">
-              {displayTitle}
+          {/* NAME field — next to the person icon, row 1 */}
+          {displayName && (
+            <text id="field-name" x="270" y="340" fill="#1a1a1a" className="font-sans" fontSize="22" fontWeight="700">
+              {displayName}
             </text>
+          )}
 
-            {/* Currently Shipping */}
-            <text id="field-currently-shipping" x="1080" y="420" fill="#ff3b68" className="font-serif" fontSize="22" fontWeight="800">
+          {/* TEAM NAME field — row 2 */}
+          {displayShipping && (
+            <text id="field-team" x="270" y="405" fill="#1a1a1a" className="font-sans" fontSize="22" fontWeight="700">
               {displayShipping}
             </text>
+          )}
 
-            {/* X Handle & Location */}
-            <text id="field-twitter-handle" x="1080" y="520" fill="#052e1b" className="font-mono" fontSize="18" fontWeight="700">
+          {/* ROLE field — row 3 */}
+          {displayRole && (
+            <text id="field-role" x="245" y="470" fill="#1a1a1a" className="font-sans" fontSize="22" fontWeight="700">
+              {displayRole}
+            </text>
+          )}
+
+          {/* STACK field — row 4 */}
+          {displayTechStack && (
+            <text id="field-stack" x="255" y="532" fill="#1a1a1a" className="font-sans" fontSize="22" fontWeight="700">
+              {displayTechStack.slice(0, 30)}
+            </text>
+          )}
+
+          {/* FOCUS AREA / DOMAIN field — row 5 */}
+          {displayTitle && (
+            <text id="field-focus" x="310" y="597" fill="#1a1a1a" className="font-sans" fontSize="22" fontWeight="700">
+              {displayTitle}
+            </text>
+          )}
+
+          {/* X (TWITTER) field — bottom social row */}
+          {displayXHandle && (
+            <text id="field-twitter" x="400" y="730" fill="#ffe600" className="font-mono" fontSize="16" fontWeight="700">
               {displayXHandle}
             </text>
-            <text id="field-location" x="1080" y="560" fill="#0c3827" className="font-sans" fontSize="16" fontWeight="600">
+          )}
+
+          {/* LOCATION / EMAIL field */}
+          {displayLocation && (
+            <text id="field-email" x="680" y="730" fill="#ffe600" className="font-mono" fontSize="16" fontWeight="700">
               {displayLocation}
             </text>
-            <text id="field-tech-stack" x="1080" y="600" fill="#0c3827" className="font-mono" fontSize="14" opacity="0.9">
-              [{displayTechStack.slice(0, 24)}]
-            </text>
-
-            {/* Beach Bag Items Checklist */}
-            <g id="bag-items-checklist" transform="translate(1080, 680)">
-              <text id="field-bag-1" x="0" y="24" fill="#052e1b" className="font-mono" fontSize="16" fontWeight="700">
-                • {item1}
-              </text>
-              <text id="field-bag-2" x="0" y="56" fill="#052e1b" className="font-mono" fontSize="16" fontWeight="700">
-                • {item2}
-              </text>
-              <text id="field-bag-3" x="0" y="88" fill="#052e1b" className="font-mono" fontSize="16" fontWeight="700">
-                • {item3}
-              </text>
-            </g>
-          </g>
-
-          {/* Passport ID Text Overlay */}
-          <text id="field-pass-id" x="490" y="880" textAnchor="middle" fill="#052e1b" className="font-mono" fontSize="22" fontWeight="800">
-            PASSPORT ID: {publicPassId}
-          </text>
-
-          {/* Dynamic QR Code Area */}
-          <g id="qr-area" transform="translate(1260, 720)">
-            <QrCodeSvg value={passUrl} size={170} x={0} y={0} />
-          </g>
+          )}
 
           {/* Holographic Foil Overlay */}
           <HolographicFoil width={1536} height={1024} mouseX={mouseX} mouseY={mouseY} idSuffix="card-holo" />
