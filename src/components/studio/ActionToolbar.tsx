@@ -5,20 +5,19 @@ import { downloadPassPng } from '@/lib/export-engine';
 import { shareToX } from '@/lib/share-x';
 import { PassData } from '@/types/pass';
 import confetti from 'canvas-confetti';
-import { Stamp, Download, Link as LinkIcon, Check, ShieldCheck } from 'lucide-react';
+import { Stamp, Download, Link as LinkIcon, Check } from 'lucide-react';
 
 interface ActionToolbarProps {
   passData: PassData;
   svgRef: React.RefObject<SVGSVGElement | null>;
   onTriggerStamp: () => void;
-  onOpenPublishModal: () => void;
+  onOpenPublishModal?: () => void;
 }
 
 export const ActionToolbar: React.FC<ActionToolbarProps> = ({
   passData,
   svgRef,
   onTriggerStamp,
-  onOpenPublishModal,
 }) => {
   const [isExporting, setIsExporting] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
@@ -67,10 +66,14 @@ export const ActionToolbar: React.FC<ActionToolbarProps> = ({
       }
     }
 
+    const userName = passData.fullName.trim() || 'j';
+    const passId = passData.publicPassId || 'HH-GOA-2782';
+
+    const tweetText = `🌴 Built my Hacker Goa House Builder Card!\n\n👤 ${userName}\n🪪 Builder ID: #${passId}\n\nExcited to build, ship, and connect with amazing builders in Goa. 🚀\n\nCreate your own Builder Card:\nhttps://hhgoa-own-id-card.vercel.app\n\n#FrameInGoa #HHGoa2026`;
+
     const shareRes = await shareToX({
-      title: 'HH Goa 2026 Builder Passport',
-      text: `Just landed in Goa to build, ship & repeat. Meet my official HH Goa 2026 Builder Passport! #FrameInGoa`,
-      url: typeof window !== 'undefined' ? `${window.location.origin}/pass/${passData.publicPassId}` : 'https://hhgoa.com',
+      title: 'HH Goa 2026 Builder Card',
+      text: tweetText,
       imageBlob,
     });
 
@@ -81,7 +84,7 @@ export const ActionToolbar: React.FC<ActionToolbarProps> = ({
   };
 
   const handleCopyLink = () => {
-    const url = `${window.location.origin}/pass/${passData.publicPassId}`;
+    const url = 'https://hhgoa-own-id-card.vercel.app';
     navigator.clipboard.writeText(url);
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 3000);
@@ -92,7 +95,7 @@ export const ActionToolbar: React.FC<ActionToolbarProps> = ({
       {/* Primary Generator CTA Button */}
       <button
         onClick={handleGenerateOfficial}
-        className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#ff3b68] via-[#ffe600] to-[#ff3b68] text-[#0a231a] font-extrabold text-base sm:text-lg tracking-wider uppercase shadow-xl hover:shadow-[#ffe600]/20 transition-all transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 border border-white/30"
+        className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#ff3b68] via-[#ffe600] to-[#ff3b68] text-[#0a231a] font-extrabold text-base sm:text-lg tracking-wider uppercase shadow-xl hover:shadow-[#ffe600]/20 transition-all transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 border border-white/30 cursor-pointer"
       >
         <Stamp className="w-5 h-5 text-[#0a231a]" />
         GENERATE OFFICIAL STAMP
@@ -100,10 +103,10 @@ export const ActionToolbar: React.FC<ActionToolbarProps> = ({
 
       {/* Main Action Grid - Equal Height & Single Line Alignment */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {/* Post on X */}
+        {/* Share on X */}
         <button
           onClick={handlePostOnX}
-          className="w-full h-12 px-4 rounded-xl bg-black hover:bg-zinc-900 border border-[#ffe600]/40 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all hover:border-[#ffe600] active:scale-[0.99] whitespace-nowrap"
+          className="w-full h-12 px-4 rounded-xl bg-black hover:bg-zinc-900 border border-[#ffe600]/40 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all hover:border-[#ffe600] active:scale-[0.99] whitespace-nowrap cursor-pointer"
         >
           <svg className="w-4 h-4 fill-current text-white flex-shrink-0" viewBox="0 0 24 24">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -116,29 +119,21 @@ export const ActionToolbar: React.FC<ActionToolbarProps> = ({
         <button
           onClick={handleDownloadPng}
           disabled={isExporting}
-          className="w-full h-12 px-4 rounded-xl bg-[#ffe600] hover:bg-[#ffd700] text-[#0a231a] font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition-all shadow-md active:scale-[0.99] disabled:opacity-50 whitespace-nowrap"
+          className="w-full h-12 px-4 rounded-xl bg-[#ffe600] hover:bg-[#ffd700] text-[#0a231a] font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition-all shadow-md active:scale-[0.99] disabled:opacity-50 whitespace-nowrap cursor-pointer"
         >
           <Download className="w-4 h-4 flex-shrink-0" />
           <span>{isExporting ? 'Exporting...' : 'Download Ultra HD PNG'}</span>
         </button>
       </div>
 
-      {/* Secondary Actions: Copy Link & Explicit Publish */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+      {/* Copy Share Link */}
+      <div className="flex items-center justify-center pt-1">
         <button
           onClick={handleCopyLink}
-          className="px-4 py-2 rounded-lg bg-[#0c3827] hover:bg-[#0f382a] border border-[#ffe600]/30 text-emerald-200 text-xs font-mono flex items-center gap-1.5 transition-all"
+          className="px-4 py-2 rounded-lg bg-[#0c3827] hover:bg-[#0f382a] border border-[#ffe600]/30 text-emerald-200 text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer"
         >
           {copiedLink ? <Check className="w-4 h-4 text-emerald-400" /> : <LinkIcon className="w-4 h-4 text-[#ffe600]" />}
           {copiedLink ? 'Link Copied!' : 'Copy Share Link'}
-        </button>
-
-        <button
-          onClick={onOpenPublishModal}
-          className="px-4 py-2 rounded-lg bg-[#ff3b68]/15 hover:bg-[#ff3b68]/30 border border-[#ff3b68]/40 text-[#ff3b68] text-xs font-mono flex items-center gap-1.5 transition-all"
-        >
-          <ShieldCheck className="w-4 h-4" />
-          Publish Pass Publicly
         </button>
       </div>
 
@@ -146,11 +141,11 @@ export const ActionToolbar: React.FC<ActionToolbarProps> = ({
       {showXGuidance && (
         <div className="p-3 bg-zinc-900 border border-[#ffe600]/50 rounded-xl text-xs text-emerald-200 font-mono space-y-1 animate-fade-in">
           <p className="font-bold text-[#ffe600] flex items-center gap-1">
-            💡 Desktop X Intent Notice:
+            💡 Desktop X Notice:
           </p>
           <p>
-            X opened in a new window with your prefilled caption and <span className="text-[#ff3b68]">#FrameInGoa</span>.
-            Please attach your downloaded PNG image file directly to the tweet composer!
+            X opened with your customized post text & <span className="text-[#ff3b68]">#FrameInGoa #HHGoa2026</span>.
+            Please attach your downloaded card PNG image directly to your post!
           </p>
         </div>
       )}
