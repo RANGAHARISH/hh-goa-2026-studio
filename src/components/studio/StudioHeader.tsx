@@ -10,14 +10,19 @@ interface StudioHeaderProps {
 
 export const StudioHeader: React.FC<StudioHeaderProps> = ({ onOpenHypeModal }) => {
   return (
-    <header className="sticky top-0 z-50 bg-[#052e1b]/95 backdrop-blur-md border-b border-[#ffe600]/20 text-white px-4 lg:px-8 py-3 transition-all">
+    <header className="sticky top-0 z-50 bg-[#052e1b]/95 backdrop-blur-md border-b border-[#ffe600]/20 text-white px-4 lg:px-8 py-2.5 transition-all">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        {/* Top Left Logo: 2:47PM STUDIO */}
-        <div className="flex items-center gap-2 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-          <div className="font-extrabold text-[#ffe600] font-mono text-xl sm:text-2xl tracking-tighter flex items-center gap-1">
-            <span>2:47PM</span>
-            <span className="text-white text-xs sm:text-sm font-sans tracking-widest block uppercase font-bold">STUDIO</span>
-          </div>
+        {/* Top Left Logo: Exact 2:47PM STUDIO Yellow Stencil Image */}
+        <div
+          className="flex items-center cursor-pointer py-1"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          title="2:47PM STUDIO"
+        >
+          <img
+            src="/logo_247pm.png"
+            alt="2:47PM STUDIO Logo"
+            className="h-10 sm:h-12 w-auto object-contain transition-transform hover:scale-105 filter drop-shadow-md"
+          />
         </div>
 
         {/* Top Right Action Buttons: CHECK HYPE and APPLY */}
