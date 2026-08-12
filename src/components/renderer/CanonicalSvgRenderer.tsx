@@ -27,15 +27,15 @@ const ROLE_X = 290;
 const STACK_X = 290;
 const FOCUS_X = 440;
 
-// Text field Y baselines (aligned perfectly with each printed row line):
-const NAME_Y = 345;
-const TEAM_Y = 415;
-const ROLE_Y = 485;
-const STACK_Y = 555;
-const FOCUS_Y = 625;
+// Text field Y baselines (lowered +15px to sit directly ON TOP of each dotted line):
+const NAME_Y = 360;
+const TEAM_Y = 430;
+const ROLE_Y = 500;
+const STACK_Y = 570;
+const FOCUS_Y = 640;
 
-// Bottom social bar
-const SOCIAL_Y = 745;
+// Bottom social bar (lowered +5px to sit directly on the social line):
+const SOCIAL_Y = 750;
 const TWITTER_X = 385;
 const EMAIL_X = 660;
 
