@@ -20,7 +20,7 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
       role = '',
       builderTitle = '',
       shippingStatus = '',
-      publicPassId = 'HH26-7757GOA',
+      publicPassId = 'HHGOA-2026-7757',
       photoUrl,
       cropPos,
       xHandle = '',
@@ -29,37 +29,40 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
       beachBagItems = [],
     } = passData;
 
-    const passUrl = `https://hhgoa.com/pass/${publicPassId}`;
+    const passUrl = `https://hhgoa.com/pass?id=${publicPassId}`;
 
-    const displayName = fullName.trim() ? fullName.toUpperCase() : '';
-    const displayRole = role.trim() ? role.toUpperCase() : '';
-    const displayTitle = builderTitle.trim() ? builderTitle : '';
-    const displayShipping = shippingStatus.trim() ? shippingStatus : '';
-    const displayXHandle = xHandle.trim() ? `@${xHandle.replace('@', '')}` : '';
-    const displayLocation = location.trim() ? location : '';
-    const displayTechStack = techStack.trim() ? techStack : '';
+    const displayName = fullName.trim() ? fullName.toUpperCase() : 'YOUR NAME';
+    const displayRole = role.trim() ? role.toUpperCase() : 'YOUR ROLE';
+    const displayTitle = builderTitle.trim() ? builderTitle : 'YOUR TITLE';
+    const displayShipping = shippingStatus.trim() ? shippingStatus : 'a beach-ready API';
+    const displayXHandle = xHandle.trim() ? `@${xHandle.replace('@', '')}` : '@YOURHANDLE';
+    const displayLocation = location.trim() ? location : 'Goa, India';
+    const displayTechStack = techStack.trim() ? techStack : 'React.js, TypeScript, Rust';
 
-    const item1 = beachBagItems[0] || '';
-    const item2 = beachBagItems[1] || '';
-    const item3 = beachBagItems[2] || '';
+    const item1 = beachBagItems[0] || 'Coconut';
+    const item2 = beachBagItems[1] || 'VS Code';
+    const item3 = beachBagItems[2] || 'Lo-Fi Beats';
 
     // Compute Crop Image Transform
     const cropScale = cropPos?.zoom || 1;
     const cropOffsetX = ((cropPos?.x || 0) / 100) * 200;
     const cropOffsetY = ((cropPos?.y || 0) / 100) * 200;
 
-    // ViewBox Dimensions matching the new SVG templates
-    let width = 1086;
-    let height = 1448;
+    // ViewBox Dimensions matching exact 3 SVG specification options:
+    // MODE 1: Boarding Pass -> 1080 x 566
+    // MODE 2: PFP Frame -> 1080 x 1080
+    // MODE 3: VIP Builder ID -> 1080 x 1440
+    let width = 1080;
+    let height = 1440;
     if (format === 'boarding-pass') {
-      width = 1733;
-      height = 907;
-    } else if (format === 'builder-id') {
-      width = 1254;
-      height = 1254;
+      width = 1080;
+      height = 566;
     } else if (format === 'pfp-frame') {
-      width = 1086;
-      height = 1448;
+      width = 1080;
+      height = 1080;
+    } else if (format === 'builder-id') {
+      width = 1080;
+      height = 1440;
     }
 
     return (
@@ -78,313 +81,263 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
             .font-sans { font-family: 'Inter', system-ui, sans-serif; }
           `}</style>
 
-          {/* Precise Circle Clips for Template Background Alignment */}
-          <clipPath id="photo-circle-pfp">
-            <circle cx="543" cy="527" r="240" />
+          {/* Exact Photo ClipPaths for the 3 modes */}
+          <clipPath id="photo-clip-boarding">
+            <circle cx="270" cy="285" r="125" />
           </clipPath>
 
-          <clipPath id="photo-circle-id">
-            <circle cx="627" cy="410" r="195" />
+          <clipPath id="photo-clip-pfp">
+            <circle cx="540" cy="540" r="230" />
           </clipPath>
 
-          <clipPath id="stub-photo-clip-2">
-            <circle cx="433" cy="456" r="200" />
+          <clipPath id="photo-clip-id">
+            <circle cx="540" cy="380" r="180" />
           </clipPath>
         </defs>
 
         {/* ------------------------------------------------------------------- */}
-        {/* FORMAT 1: BOARDING PASS TICKET (1733x907) - boardingpass.svg       */}
+        {/* MODE 1: BOARDING PASS (1080 x 566)                                  */}
         {/* ------------------------------------------------------------------- */}
         {format === 'boarding-pass' && (
-          <g>
-            {/* Cloudinary Base SVG Template Image */}
+          <g id="boarding-pass-template">
+            {/* SVG Design Template */}
             <image
               href="https://res.cloudinary.com/jpvad0av/image/upload/v1786516212/boardingpass.svg"
-              width="1733"
-              height="907"
-              preserveAspectRatio="xMidYMid slice"
+              width="1080"
+              height="566"
+              preserveAspectRatio="none"
             />
 
-            {/* Circular Photo Window (Aligned to template circle cx=433, cy=456, r=200) */}
-            {photoUrl ? (
-              <g clipPath="url(#stub-photo-clip-2)">
+            {/* Photo Area inside SVG Group with clipPath */}
+            <g id="photo-area">
+              {photoUrl ? (
                 <image
+                  id="user-photo"
                   href={photoUrl}
-                  x="233"
-                  y="256"
-                  width="400"
-                  height="400"
+                  x="145"
+                  y="160"
+                  width="250"
+                  height="250"
+                  clipPath="url(#photo-clip-boarding)"
                   preserveAspectRatio="xMidYMin slice"
-                  transform={`translate(${cropOffsetX * 0.8}, ${cropOffsetY * 0.8}) scale(${cropScale})`}
-                  style={{ transformOrigin: '433px 456px' }}
+                  transform={`translate(${cropOffsetX * 0.5}, ${cropOffsetY * 0.5}) scale(${cropScale})`}
+                  style={{ transformOrigin: '270px 285px' }}
                 />
-              </g>
-            ) : (
-              <g clipPath="url(#stub-photo-clip-2)">
-                <rect x="233" y="256" width="400" height="400" fill="#0c3827" />
-                <text x="433" y="440" textAnchor="middle" fill="#ffe600" className="font-mono" fontSize="20" fontWeight="700">
-                  NO PHOTO UPLOADED
-                </text>
-                <text x="433" y="475" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="16">
-                  Upload photo in studio
-                </text>
-              </g>
-            )}
+              ) : (
+                <g clipPath="url(#photo-clip-boarding)">
+                  <rect x="145" y="160" width="250" height="250" fill="#0c3827" />
+                  <text x="270" y="275" textAnchor="middle" fill="#ffe600" className="font-mono" fontSize="13" fontWeight="700">
+                    NO PHOTO UPLOADED
+                  </text>
+                  <text x="270" y="298" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="10">
+                    Upload photo in studio
+                  </text>
+                </g>
+              )}
+            </g>
 
             {/* Left Photo Name & Title Overlay */}
-            {displayName && (
-              <text x="433" y="705" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="32" fontWeight="800">
+            <text id="field-name-left" x="270" y="440" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="20" fontWeight="800">
+              {displayName}
+            </text>
+            <text id="field-title-left" x="270" y="462" textAnchor="middle" fill="#ffe600" className="font-mono" fontSize="12" fontWeight="700">
+              ✦ {displayTitle.toUpperCase()} ✦
+            </text>
+
+            {/* Right Ticket Stub Dynamic Fields */}
+            <g id="stub-fields" transform="translate(480, 0)">
+              <text id="field-passenger-name" x="20" y="143" fill="#071b14" className="font-sans" fontSize="22" fontWeight="800">
                 {displayName}
               </text>
-            )}
-            {displayTitle && (
-              <text x="433" y="740" textAnchor="middle" fill="#ffe600" className="font-mono" fontSize="18" fontWeight="700">
-                ✦ {displayTitle.toUpperCase()} ✦
+              <text id="field-role-location" x="20" y="203" fill="#071b14" className="font-sans" fontSize="15" fontWeight="700">
+                {displayRole}, {displayLocation}
               </text>
-            )}
+              <text id="field-twitter" x="280" y="203" fill="#071b14" className="font-sans" fontSize="15" fontWeight="700">
+                {displayXHandle}
+              </text>
+              <text id="field-currently-shipping" x="20" y="257" fill="#ff3b68" className="font-serif" fontSize="18" fontWeight="800">
+                {displayShipping}
+              </text>
 
-            {/* Right Ticket Stub Text Overlays */}
-            <g transform="translate(0, 0)">
-              {/* PASSENGER NAME */}
-              {displayName && (
-                <text x="800" y="230" fill="#071b14" className="font-sans" fontSize="36" fontWeight="800">
-                  {displayName}
-                </text>
-              )}
+              {/* Dynamic QR Code Area */}
+              <g id="qr-area" transform="translate(20, 335)">
+                <QrCodeSvg value={passUrl} size={110} x={0} y={0} />
 
-              {/* ROLE & LOCATION */}
-              {(displayRole || displayLocation) && (
-                <text x="800" y="325" fill="#071b14" className="font-sans" fontSize="24" fontWeight="700">
-                  {displayRole}{displayLocation ? `, ${displayLocation}` : ''}
-                </text>
-              )}
-
-              {/* TWITTER / X */}
-              {displayXHandle && (
-                <text x="1220" y="325" fill="#071b14" className="font-sans" fontSize="24" fontWeight="700">
-                  {displayXHandle}
-                </text>
-              )}
-
-              {/* CURRENTLY SHIPPING */}
-              {displayShipping && (
-                <text x="800" y="415" fill="#ff3b68" className="font-serif" fontSize="28" fontWeight="800">
-                  {displayShipping}
-                </text>
-              )}
-
-              {/* Dynamic QR Code */}
-              <g transform="translate(800, 535)">
-                <QrCodeSvg value={passUrl} size={170} x={0} y={0} />
-
-                {/* Builder Title & Items Checklist Overlay */}
-                <g transform="translate(220, 0)">
-                  {displayTitle && (
-                    <text x="110" y="35" textAnchor="middle" fill="#071b14" className="font-mono" fontSize="18" fontWeight="800">
-                      ⚡ {displayTitle}
-                    </text>
-                  )}
-                  {item1 && (
-                    <text x="36" y="80" fill="#071b14" className="font-mono" fontSize="16" fontWeight="700">
-                      • {item1}
-                    </text>
-                  )}
-                  {item2 && (
-                    <text x="36" y="115" fill="#071b14" className="font-mono" fontSize="16" fontWeight="700">
-                      • {item2}
-                    </text>
-                  )}
-                  {item3 && (
-                    <text x="36" y="150" fill="#071b14" className="font-mono" fontSize="16" fontWeight="700">
-                      • {item3}
-                    </text>
-                  )}
+                {/* Items Checklist Overlay */}
+                <g id="checklist-area" transform="translate(140, 0)">
+                  <text id="field-builder-title" x="110" y="24" textAnchor="middle" fill="#071b14" className="font-mono" fontSize="11" fontWeight="800">
+                    ⚡ {displayTitle}
+                  </text>
+                  <text id="field-item-1" x="36" y="50" fill="#071b14" className="font-mono" fontSize="10" fontWeight="700">
+                    • {item1}
+                  </text>
+                  <text id="field-item-2" x="36" y="70" fill="#071b14" className="font-mono" fontSize="10" fontWeight="700">
+                    • {item2}
+                  </text>
+                  <text id="field-item-3" x="36" y="90" fill="#071b14" className="font-mono" fontSize="10" fontWeight="700">
+                    • {item3}
+                  </text>
                 </g>
               </g>
             </g>
 
-            {/* Holographic Shader Overlay */}
-            <HolographicFoil width={1733} height={907} mouseX={mouseX} mouseY={mouseY} idSuffix="ticket-holo" />
+            {/* Holographic Foil Overlay */}
+            <HolographicFoil width={1080} height={566} mouseX={mouseX} mouseY={mouseY} idSuffix="ticket-holo" />
           </g>
         )}
 
         {/* ------------------------------------------------------------------- */}
-        {/* FORMAT 2: PROFILE FRAME (1086x1448) - profile_frame.svg            */}
+        {/* MODE 2: PFP FRAME (1080 x 1080 Square Design)                        */}
         {/* ------------------------------------------------------------------- */}
         {format === 'pfp-frame' && (
-          <g>
-            {/* Cloudinary Base SVG Template Image */}
+          <g id="pfp-frame-template">
+            {/* SVG Design Template */}
             <image
               href="https://res.cloudinary.com/jpvad0av/image/upload/v1786516197/profile_frame.svg"
-              width="1086"
-              height="1448"
-              preserveAspectRatio="xMidYMid slice"
+              width="1080"
+              height="1080"
+              preserveAspectRatio="none"
             />
 
-            {/* Center Photo Window (Aligned to template circle cx=543, cy=527, r=240) */}
-            {photoUrl ? (
-              <g clipPath="url(#photo-circle-pfp)">
+            {/* Photo Area inside SVG Group with clipPath */}
+            <g id="photo-area">
+              {photoUrl ? (
                 <image
+                  id="user-photo"
                   href={photoUrl}
-                  x="303"
-                  y="287"
-                  width="480"
-                  height="480"
+                  x="310"
+                  y="310"
+                  width="460"
+                  height="460"
+                  clipPath="url(#photo-clip-pfp)"
                   preserveAspectRatio="xMidYMin slice"
                   transform={`translate(${cropOffsetX}, ${cropOffsetY}) scale(${cropScale})`}
-                  style={{ transformOrigin: '543px 527px' }}
+                  style={{ transformOrigin: '540px 540px' }}
                 />
-              </g>
-            ) : (
-              <g clipPath="url(#photo-circle-pfp)">
-                <rect x="303" y="287" width="480" height="480" fill="#0c3827" />
-                <text x="543" y="515" textAnchor="middle" fill="#ffe600" className="font-mono" fontSize="22" fontWeight="700">
-                  NO PHOTO UPLOADED
-                </text>
-                <text x="543" y="550" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="16">
-                  Upload photo in studio
-                </text>
-              </g>
-            )}
-
-            {/* Dynamic Name & Title Overlay directly on template plate */}
-            <g transform="translate(0, 930)">
-              {displayName && (
-                <text x="543" y="60" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="38" fontWeight="800" letterSpacing="3">
-                  {displayName}
-                </text>
-              )}
-              {displayTitle && (
-                <text x="543" y="95" textAnchor="middle" fill="#ffe600" className="font-mono" fontSize="18" fontWeight="700" letterSpacing="3">
-                  ✦ {displayTitle.toUpperCase()} ✦
-                </text>
+              ) : (
+                <g clipPath="url(#photo-clip-pfp)">
+                  <rect x="310" y="310" width="460" height="460" fill="#0c3827" />
+                  <text x="540" y="525" textAnchor="middle" fill="#ffe600" className="font-mono" fontSize="22" fontWeight="700">
+                    NO PHOTO UPLOADED
+                  </text>
+                  <text x="540" y="560" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="16">
+                    Upload photo in studio
+                  </text>
+                </g>
               )}
             </g>
 
-            {/* Holographic Foil Shader Overlay */}
-            <HolographicFoil width={1086} height={1448} mouseX={mouseX} mouseY={mouseY} idSuffix="pfp-enhanced" />
+            {/* Dynamic Name & Title Overlay */}
+            <g id="pfp-text-area" transform="translate(0, 830)">
+              <text id="field-name-pfp" x="540" y="60" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="38" fontWeight="800" letterSpacing="3">
+                {displayName}
+              </text>
+              <text id="field-title-pfp" x="540" y="95" textAnchor="middle" fill="#ffe600" className="font-mono" fontSize="18" fontWeight="700" letterSpacing="3">
+                ✦ {displayTitle.toUpperCase()} ✦
+              </text>
+            </g>
+
+            {/* Holographic Foil Overlay */}
+            <HolographicFoil width={1080} height={1080} mouseX={mouseX} mouseY={mouseY} idSuffix="pfp-holo" />
           </g>
         )}
 
         {/* ------------------------------------------------------------------- */}
-        {/* FORMAT 3: VIP BUILDER ID CARD (1254x1254) - vip_builder_pass.svg    */}
+        {/* MODE 3: BUILDER ID / VIP PASS (1080 x 1440 Portrait Design)         */}
         {/* ------------------------------------------------------------------- */}
         {format === 'builder-id' && (
-          <g>
-            {/* Cloudinary Base SVG Template Image */}
+          <g id="builder-id-template">
+            {/* SVG Design Template */}
             <image
               href="https://res.cloudinary.com/jpvad0av/image/upload/v1786516199/vip_builder_pass.svg"
-              width="1254"
-              height="1254"
-              preserveAspectRatio="xMidYMid slice"
+              width="1080"
+              height="1440"
+              preserveAspectRatio="none"
             />
 
-            {/* Center Photo Window (Aligned to template circle cx=627, cy=410, r=195) */}
-            {photoUrl ? (
-              <g clipPath="url(#photo-circle-id)">
+            {/* Photo Area inside SVG Group with clipPath */}
+            <g id="photo-area">
+              {photoUrl ? (
                 <image
+                  id="user-photo"
                   href={photoUrl}
-                  x="432"
-                  y="215"
-                  width="390"
-                  height="390"
+                  x="360"
+                  y="200"
+                  width="360"
+                  height="360"
+                  clipPath="url(#photo-clip-id)"
                   preserveAspectRatio="xMidYMin slice"
                   transform={`translate(${cropOffsetX}, ${cropOffsetY}) scale(${cropScale})`}
-                  style={{ transformOrigin: '627px 410px' }}
+                  style={{ transformOrigin: '540px 380px' }}
                 />
-              </g>
-            ) : (
-              <g clipPath="url(#photo-circle-id)">
-                <rect x="432" y="215" width="390" height="390" fill="#0c3827" />
-                <text x="627" y="400" textAnchor="middle" fill="#ffe600" className="font-mono" fontSize="22" fontWeight="700">
-                  NO PHOTO UPLOADED
-                </text>
-                <text x="627" y="435" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="16">
-                  Upload photo in studio
-                </text>
-              </g>
-            )}
+              ) : (
+                <g clipPath="url(#photo-clip-id)">
+                  <rect x="360" y="200" width="360" height="360" fill="#0c3827" />
+                  <text x="540" y="370" textAnchor="middle" fill="#ffe600" className="font-mono" fontSize="20" fontWeight="700">
+                    NO PHOTO UPLOADED
+                  </text>
+                  <text x="540" y="405" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="15">
+                    Upload photo in studio
+                  </text>
+                </g>
+              )}
+            </g>
 
             {/* Dynamic Name Banner Overlay */}
-            {displayName && (
-              <text x="627" y="650" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="34" fontWeight="800" letterSpacing="3">
-                {displayName}
-              </text>
-            )}
+            <text id="field-name-id" x="540" y="650" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="34" fontWeight="800" letterSpacing="3">
+              {displayName}
+            </text>
 
             {/* Role Sub-Pill Overlay */}
-            {displayRole && (
-              <text x="627" y="710" textAnchor="middle" fill="#071b14" className="font-mono" fontSize="18" fontWeight="800" letterSpacing="2">
-                ⚡ {displayRole} ⚡
-              </text>
-            )}
+            <text id="field-role-id" x="540" y="710" textAnchor="middle" fill="#071b14" className="font-mono" fontSize="18" fontWeight="800" letterSpacing="2">
+              ⚡ {displayRole} ⚡
+            </text>
 
             {/* 3 Dynamic Stats Grid Overlay */}
-            <g transform="translate(0, 0)">
-              {/* Box 1: Builder Class */}
-              {displayTitle && (
-                <text x="260" y="825" textAnchor="middle" fill="#071b14" className="font-serif" fontSize="22" fontWeight="800">
-                  {displayTitle}
-                </text>
-              )}
-
-              {/* Box 2: Currently Shipping */}
-              {displayShipping && (
-                <text x="627" y="825" textAnchor="middle" fill="#ff3b68" className="font-serif" fontSize="20" fontWeight="800">
-                  {displayShipping}
-                </text>
-              )}
-
-              {/* Box 3: Passport Metadata */}
-              {displayXHandle && (
-                <text x="990" y="805" textAnchor="middle" fill="#071b14" className="font-mono" fontSize="15" fontWeight="700">
-                  {displayXHandle}
-                </text>
-              )}
-              {displayLocation && (
-                <text x="990" y="835" textAnchor="middle" fill="#0c3827" className="font-sans" fontSize="13" fontWeight="600">
-                  {displayLocation}
-                </text>
-              )}
-              {displayTechStack && (
-                <text x="990" y="860" textAnchor="middle" fill="#0c3827" className="font-mono" fontSize="11" opacity="0.85">
-                  [{displayTechStack.slice(0, 22)}]
-                </text>
-              )}
+            <g id="stats-grid">
+              <text id="field-builder-class" x="220" y="825" textAnchor="middle" fill="#071b14" className="font-serif" fontSize="20" fontWeight="800">
+                {displayTitle}
+              </text>
+              <text id="field-currently-shipping" x="540" y="825" textAnchor="middle" fill="#ff3b68" className="font-serif" fontSize="18" fontWeight="800">
+                {displayShipping}
+              </text>
+              <text id="field-twitter-handle" x="860" y="805" textAnchor="middle" fill="#071b14" className="font-mono" fontSize="14" fontWeight="700">
+                {displayXHandle}
+              </text>
+              <text id="field-location" x="860" y="835" textAnchor="middle" fill="#0c3827" className="font-sans" fontSize="13" fontWeight="600">
+                {displayLocation}
+              </text>
+              <text id="field-tech-stack" x="860" y="860" textAnchor="middle" fill="#0c3827" className="font-mono" fontSize="11" opacity="0.85">
+                [{displayTechStack.slice(0, 20)}]
+              </text>
             </g>
 
             {/* Bottom Row: Dynamic QR Code & Builder Bag */}
-            <g transform="translate(0, 0)">
-              <g transform="translate(140, 950)">
+            <g id="bottom-row">
+              <g id="qr-area" transform="translate(100, 950)">
                 <QrCodeSvg value={passUrl} size={150} x={0} y={0} />
               </g>
 
-              <g transform="translate(480, 965)">
-                {item1 && (
-                  <text x="0" y="20" fill="#071b14" className="font-mono" fontSize="14" fontWeight="700">
-                    • {item1}
-                  </text>
-                )}
-                {item2 && (
-                  <text x="0" y="52" fill="#071b14" className="font-mono" fontSize="14" fontWeight="700">
-                    • {item2}
-                  </text>
-                )}
-                {item3 && (
-                  <text x="0" y="84" fill="#071b14" className="font-mono" fontSize="14" fontWeight="700">
-                    • {item3}
-                  </text>
-                )}
+              <g id="bag-items" transform="translate(420, 965)">
+                <text id="field-bag-1" x="0" y="20" fill="#071b14" className="font-mono" fontSize="14" fontWeight="700">
+                  • {item1}
+                </text>
+                <text id="field-bag-2" x="0" y="52" fill="#071b14" className="font-mono" fontSize="14" fontWeight="700">
+                  • {item2}
+                </text>
+                <text id="field-bag-3" x="0" y="84" fill="#071b14" className="font-mono" fontSize="14" fontWeight="700">
+                  • {item3}
+                </text>
               </g>
             </g>
 
             {/* Passport ID Text Overlay */}
-            <text x="280" y="1175" fill="#071b14" className="font-mono" fontSize="22" fontWeight="800">
+            <text id="field-pass-id" x="220" y="1175" fill="#071b14" className="font-mono" fontSize="22" fontWeight="800">
               PASSPORT ID: {publicPassId}
             </text>
 
-            {/* Holographic Shader Overlay */}
-            <HolographicFoil width={1254} height={1254} mouseX={mouseX} mouseY={mouseY} idSuffix="builder-holo" />
+            {/* Holographic Foil Overlay */}
+            <HolographicFoil width={1080} height={1440} mouseX={mouseX} mouseY={mouseY} idSuffix="builder-holo" />
           </g>
         )}
       </svg>

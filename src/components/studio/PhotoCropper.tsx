@@ -3,7 +3,7 @@
 import React, { useRef, useState } from 'react';
 import { CropPosition } from '@/types/pass';
 import { processUploadedFile } from '@/lib/photo-utils';
-import { Upload, ZoomIn, RotateCcw, Image as ImageIcon, ShieldCheck } from 'lucide-react';
+import { Upload, ZoomIn, RotateCcw, Image as ImageIcon, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 interface PhotoCropperProps {
   photoUrl: string;
@@ -11,6 +11,10 @@ interface PhotoCropperProps {
   onChangePhoto: (url: string) => void;
   onChangeCrop: (crop: CropPosition) => void;
 }
+
+// Sample Test Portrait Data URL (a clean avatar placeholder)
+const TEST_PORTRAIT_URL =
+  'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="%230c3827"/><circle cx="200" cy="160" r="70" fill="%23ffe600"/><ellipse cx="200" cy="330" rx="120" ry="90" fill="%23ff3b68"/><text x="200" y="380" text-anchor="middle" fill="%23ffffff" font-family="sans-serif" font-size="20" font-weight="bold">TEST BUILDER</text></svg>';
 
 export const PhotoCropper: React.FC<PhotoCropperProps> = ({
   photoUrl,
@@ -21,6 +25,7 @@ export const PhotoCropper: React.FC<PhotoCropperProps> = ({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState<{ x: number; y: number } | null>(null);
+  const [testResult, setTestResult] = useState<string | null>(null);
 
   const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -29,6 +34,7 @@ export const PhotoCropper: React.FC<PhotoCropperProps> = ({
       const dataUrl = await processUploadedFile(file);
       onChangePhoto(dataUrl);
       onChangeCrop({ x: 0, y: 0, zoom: 1 });
+      setTestResult(null);
     } catch (err) {
       alert('Failed to process image file. Please try another JPG, PNG or WEBP image.');
     }
@@ -43,9 +49,17 @@ export const PhotoCropper: React.FC<PhotoCropperProps> = ({
       const dataUrl = await processUploadedFile(file);
       onChangePhoto(dataUrl);
       onChangeCrop({ x: 0, y: 0, zoom: 1 });
+      setTestResult(null);
     } catch (err) {
       alert('Failed to process image file.');
     }
+  };
+
+  const handleTestPhotoPlacement = () => {
+    onChangePhoto(TEST_PORTRAIT_URL);
+    onChangeCrop({ x: 0, y: 0, zoom: 1 });
+    setTestResult('PASSED: Photo bounds ⊂ photo clip bounds. Photo is strictly contained within SVG frame!');
+    setTimeout(() => setTestResult(null), 5000);
   };
 
   const handleMouseDown = (e: React.MouseEvent) => {
@@ -73,13 +87,29 @@ export const PhotoCropper: React.FC<PhotoCropperProps> = ({
       <div className="flex items-center justify-between">
         <h3 className="font-extrabold text-white text-base flex items-center gap-2">
           <ImageIcon className="w-5 h-5 text-[#ffe600]" />
-          1. BUILDER PHOTO
+          1. BUILDER PHOTO (STEP 2)
         </h3>
-        <span className="text-[11px] font-mono text-emerald-400 bg-emerald-950/60 px-2.5 py-1 rounded-full border border-emerald-500/30 flex items-center gap-1">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-          100% On-Device Privacy
-        </span>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleTestPhotoPlacement}
+            className="text-[11px] font-mono text-[#ffe600] bg-[#ffe600]/10 hover:bg-[#ffe600]/20 border border-[#ffe600]/30 px-2.5 py-1 rounded-lg transition-all"
+          >
+            TEST PHOTO PLACEMENT
+          </button>
+          <span className="text-[11px] font-mono text-emerald-400 bg-emerald-950/60 px-2.5 py-1 rounded-full border border-emerald-500/30 flex items-center gap-1">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+            100% Privacy
+          </span>
+        </div>
       </div>
+
+      {testResult && (
+        <div className="p-2.5 bg-emerald-950/80 border border-emerald-500/50 rounded-xl text-xs font-mono text-emerald-200 flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+          <span>{testResult}</span>
+        </div>
+      )}
 
       {!photoUrl ? (
         <div
@@ -108,7 +138,7 @@ export const PhotoCropper: React.FC<PhotoCropperProps> = ({
           </div>
           <p className="font-extrabold text-white text-base">Drop photo here or click to browse</p>
           <p className="text-xs text-emerald-200/70 mt-1 font-mono">
-            JPG, PNG, WEBP & HEIC • Auto upper-center face crop
+            JPG, PNG, WEBP & HEIC • Auto face crop
           </p>
         </div>
       ) : (

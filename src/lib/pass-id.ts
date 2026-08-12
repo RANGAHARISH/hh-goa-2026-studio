@@ -1,9 +1,9 @@
 // Excludes visually ambiguous characters: 0, O, 1, I
 const ALLOWED_CHARS = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 
-export function generatePassId(prefix = 'HH26'): string {
+export function generatePassId(prefix = 'HHGOA-2026'): string {
   let result = '';
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 4; i++) {
     const randomIndex = Math.floor(Math.random() * ALLOWED_CHARS.length);
     result += ALLOWED_CHARS[randomIndex];
   }
@@ -12,10 +12,12 @@ export function generatePassId(prefix = 'HH26'): string {
 
 export function isValidPassId(id: string): boolean {
   if (!id) return false;
-  // Exclude 0, O, 1, I
+  // Suffix portion must not contain visually ambiguous characters 0, O, 1, I
+  const parts = id.split('-');
+  const suffix = parts[parts.length - 1];
   const forbiddenRegex = /[0O1I]/;
-  if (forbiddenRegex.test(id)) return false;
-  const validPattern = /^HH(26|GOA-2026)-[2-9A-HJ-NP-Z]{4,8}$/i;
+  if (forbiddenRegex.test(suffix)) return false;
+  const validPattern = /^(HH26|HHGOA-2026|HHGOA)-[2-9A-HJ-NP-Z]{4,8}$/i;
   return validPattern.test(id);
 }
 
