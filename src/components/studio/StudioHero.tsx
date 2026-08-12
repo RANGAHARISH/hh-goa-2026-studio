@@ -1,9 +1,22 @@
 'use client';
 
 import React from 'react';
-import { Ticket } from 'lucide-react';
+import { Sparkles, ArrowDown } from 'lucide-react';
 
-export const StudioHero: React.FC = () => {
+interface StudioHeroProps {
+  onNavigateToStudio?: () => void;
+}
+
+export const StudioHero: React.FC<StudioHeroProps> = ({ onNavigateToStudio }) => {
+  const handleGenerateClick = () => {
+    if (onNavigateToStudio) {
+      onNavigateToStudio();
+    } else {
+      const el = document.getElementById('studio');
+      el?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <section className="relative overflow-hidden bg-[#052e1b] min-h-[75vh] flex flex-col justify-between py-8 px-4 sm:px-8 border-b border-[#ffe600]/20 select-none">
       {/* Dull Blended Goa Beach Vector Background Image (Image 2) */}
@@ -33,15 +46,14 @@ export const StudioHero: React.FC = () => {
 
         {/* Action Buttons Row under Hero */}
         <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-          <a
-            href="https://hacker-house-goa-2026.devfolio.co/?ref=932e66e3d1"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            onClick={handleGenerateClick}
             className="px-8 py-3.5 rounded-xl bg-[#ffe600] hover:bg-[#ffd700] text-[#052e1b] font-black text-base sm:text-lg tracking-widest uppercase shadow-xl hover:shadow-[#ffe600]/30 transition-all border border-[#ffe600]/60 inline-flex items-center gap-2 transform hover:scale-105 active:scale-95"
           >
-            <Ticket className="w-5 h-5 text-[#052e1b]" />
-            <span>APPLY FOR HH GOA</span>
-          </a>
+            <Sparkles className="w-5 h-5 text-[#052e1b]" />
+            <span>GENERATE THE CARD</span>
+            <ArrowDown className="w-4 h-4 animate-bounce" />
+          </button>
         </div>
       </div>
 
