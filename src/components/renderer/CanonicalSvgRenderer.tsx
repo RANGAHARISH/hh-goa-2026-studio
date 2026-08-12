@@ -24,31 +24,52 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
       xHandle = '',
       location = '',
       techStack = '',
-      beachBagItems = [],
     } = passData;
 
     const displayName = fullName.trim() ? fullName.toUpperCase() : '';
+    const displayTeamName = shippingStatus.trim() ? shippingStatus : '';
     const displayRole = role.trim() ? role : '';
-    const displayTitle = builderTitle.trim() ? builderTitle : '';
-    const displayShipping = shippingStatus.trim() ? shippingStatus : '';
+    const displayStack = techStack.trim() ? techStack : '';
+    const displayFocus = builderTitle.trim() ? builderTitle : '';
     const displayXHandle = xHandle.trim() ? `@${xHandle.replace('@', '')}` : '';
-    const displayLocation = location.trim() ? location : '';
-    const displayTechStack = techStack.trim() ? techStack : '';
+    const displayEmail = location.trim() ? location : '';
 
     // Compute Crop Image Transform
     const cropScale = cropPos?.zoom || 1;
-    const cropOffsetX = ((cropPos?.x || 0) / 100) * 140;
-    const cropOffsetY = ((cropPos?.y || 0) / 100) * 140;
+    const cropOffsetX = ((cropPos?.x || 0) / 100) * 130;
+    const cropOffsetY = ((cropPos?.y || 0) / 100) * 130;
 
     // Native Dimensions of card.png: 1536 x 1024
     const width = 1536;
     const height = 1024;
 
-    // Exact circular photo frame position on card.png:
-    // Center: (1075, 780), Radius: 130
-    const photoCx = 1075;
-    const photoCy = 780;
-    const photoR = 130;
+    // =====================================================
+    // EXACT circular photo frame position on card.png
+    // The decorative red/gold bordered circle in bottom-right
+    // Measured from the card template image:
+    // Center: (1080, 775), Radius: 120
+    // =====================================================
+    const photoCx = 1080;
+    const photoCy = 775;
+    const photoR = 120;
+
+    // =====================================================
+    // TEXT FIELD POSITIONS — measured from the card.png
+    // Each row has an icon + label, then a dotted line area
+    // The text values go ON TOP of those dotted lines
+    // =====================================================
+    // Row positions (x is where the dotted line starts, y is baseline)
+    const fieldX = 220;      // x position after the icon+label
+    const nameY = 295;       // NAME row baseline
+    const teamY = 360;       // TEAM NAME row baseline
+    const roleY = 425;       // ROLE row baseline
+    const stackY = 490;      // STACK row baseline
+    const focusY = 560;      // FOCUS AREA / DOMAIN row baseline
+
+    // Bottom social bar positions
+    const socialY1 = 735;    // X (TWITTER) / EMAIL row
+    const socialX1 = 395;    // X handle position (after icon)
+    const socialX2 = 630;    // EMAIL position (after icon)
 
     return (
       <svg
@@ -72,108 +93,162 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
           </clipPath>
         </defs>
 
-        {/* ------------------------------------------------------------------- */}
-        {/* CARD TEMPLATE (1536 x 1024)                                         */}
-        {/* ------------------------------------------------------------------- */}
-        <g id="card-template">
-          {/* Background Card Template Image */}
-          <image
-            href="https://res.cloudinary.com/jpvad0av/image/upload/v1786553006/card.png"
-            width="1536"
-            height="1024"
-            preserveAspectRatio="none"
-          />
+        {/* Background Card Template Image */}
+        <image
+          href="https://res.cloudinary.com/jpvad0av/image/upload/v1786553006/card.png"
+          width={width}
+          height={height}
+          preserveAspectRatio="none"
+        />
 
-          {/* Photo Area — precisely aligned to the circular frame on the card */}
-          <g id="photo-area" className="cursor-pointer" onClick={onTriggerPhotoUpload}>
-            {photoUrl ? (
-              <image
-                id="user-photo"
-                href={photoUrl}
+        {/* ======== DYNAMIC TEXT FIELDS ON DOTTED LINES ======== */}
+
+        {/* 1. NAME — on the dotted line after "NAME" label */}
+        {displayName && (
+          <text
+            x={fieldX}
+            y={nameY}
+            fill="#1a0a00"
+            className="font-sans"
+            fontSize="24"
+            fontWeight="800"
+            letterSpacing="1"
+          >
+            {displayName}
+          </text>
+        )}
+
+        {/* 2. TEAM NAME — on the dotted line after "TEAM NAME" label */}
+        {displayTeamName && (
+          <text
+            x={fieldX + 60}
+            y={teamY}
+            fill="#1a0a00"
+            className="font-sans"
+            fontSize="22"
+            fontWeight="700"
+          >
+            {displayTeamName}
+          </text>
+        )}
+
+        {/* 3. ROLE — on the dotted line after "ROLE" label */}
+        {displayRole && (
+          <text
+            x={fieldX}
+            y={roleY}
+            fill="#1a0a00"
+            className="font-sans"
+            fontSize="22"
+            fontWeight="700"
+          >
+            {displayRole}
+          </text>
+        )}
+
+        {/* 4. STACK — on the dotted line after "STACK" label */}
+        {displayStack && (
+          <text
+            x={fieldX + 20}
+            y={stackY}
+            fill="#1a0a00"
+            className="font-sans"
+            fontSize="22"
+            fontWeight="700"
+          >
+            {displayStack.slice(0, 30)}
+          </text>
+        )}
+
+        {/* 5. FOCUS AREA / DOMAIN — on the dotted line after label */}
+        {displayFocus && (
+          <text
+            x={fieldX + 140}
+            y={focusY}
+            fill="#1a0a00"
+            className="font-sans"
+            fontSize="22"
+            fontWeight="700"
+          >
+            {displayFocus}
+          </text>
+        )}
+
+        {/* ======== BOTTOM SOCIAL BAR ======== */}
+
+        {/* X (TWITTER) handle */}
+        {displayXHandle && (
+          <text
+            x={socialX1}
+            y={socialY1}
+            fill="#ffe600"
+            className="font-mono"
+            fontSize="17"
+            fontWeight="700"
+          >
+            {displayXHandle}
+          </text>
+        )}
+
+        {/* EMAIL */}
+        {displayEmail && (
+          <text
+            x={socialX2}
+            y={socialY1}
+            fill="#ffe600"
+            className="font-mono"
+            fontSize="17"
+            fontWeight="700"
+          >
+            {displayEmail}
+          </text>
+        )}
+
+        {/* ======== PHOTO AREA ======== */}
+        <g id="photo-area" className="cursor-pointer" onClick={onTriggerPhotoUpload}>
+          {photoUrl ? (
+            <image
+              id="user-photo"
+              href={photoUrl}
+              x={photoCx - photoR}
+              y={photoCy - photoR}
+              width={photoR * 2}
+              height={photoR * 2}
+              clipPath="url(#photo-clip-card)"
+              preserveAspectRatio="xMidYMid slice"
+              transform={`translate(${cropOffsetX}, ${cropOffsetY}) scale(${cropScale})`}
+              style={{ transformOrigin: `${photoCx}px ${photoCy}px` }}
+            />
+          ) : (
+            <g clipPath="url(#photo-clip-card)" className="cursor-pointer">
+              <rect
                 x={photoCx - photoR}
                 y={photoCy - photoR}
                 width={photoR * 2}
                 height={photoR * 2}
-                clipPath="url(#photo-clip-card)"
-                preserveAspectRatio="xMidYMid slice"
-                transform={`translate(${cropOffsetX}, ${cropOffsetY}) scale(${cropScale})`}
-                style={{ transformOrigin: `${photoCx}px ${photoCy}px` }}
+                fill="#1a3a2a"
+                opacity="0.85"
               />
-            ) : (
-              <g clipPath="url(#photo-clip-card)" className="cursor-pointer">
-                <rect x={photoCx - photoR} y={photoCy - photoR} width={photoR * 2} height={photoR * 2} fill="#1a3a2a" opacity="0.85" />
-                <text x={photoCx} y={photoCy - 10} textAnchor="middle" fill="#ffe600" className="font-mono" fontSize="18" fontWeight="700">
-                  TAP TO UPLOAD
-                </text>
-                <text x={photoCx} y={photoCy + 18} textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="14" opacity="0.8">
-                  Your photo here
-                </text>
-              </g>
-            )}
-
-            {/* Upload Photo Badge below the circular frame */}
-            <g id="upload-badge" transform={`translate(${photoCx}, ${photoCy + photoR + 20})`}>
-              <rect x="-75" y="-16" width="150" height="32" rx="16" fill="#ffe600" stroke="#052e1b" strokeWidth="2" />
-              <text x="0" y="5" textAnchor="middle" fill="#052e1b" className="font-mono" fontSize="13" fontWeight="800">
-                📷 UPLOAD PIC
+              <text x={photoCx} y={photoCy - 8} textAnchor="middle" fill="#ffe600" className="font-mono" fontSize="16" fontWeight="700">
+                TAP TO UPLOAD
+              </text>
+              <text x={photoCx} y={photoCy + 16} textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="13" opacity="0.8">
+                Your photo here
               </text>
             </g>
+          )}
+
+          {/* Upload Photo Badge below the circular frame */}
+          <g id="upload-badge" transform={`translate(${photoCx}, ${photoCy + photoR + 18})`}>
+            <rect x="-65" y="-14" width="130" height="28" rx="14" fill="#ffe600" stroke="#052e1b" strokeWidth="2" />
+            <text x="0" y="4" textAnchor="middle" fill="#052e1b" className="font-mono" fontSize="12" fontWeight="800">
+              📷 UPLOAD PIC
+            </text>
           </g>
-
-          {/* ---- Dynamic Text Fields aligned to the card's form areas ---- */}
-
-          {/* NAME field — next to the person icon, row 1 */}
-          {displayName && (
-            <text id="field-name" x="270" y="340" fill="#1a1a1a" className="font-sans" fontSize="22" fontWeight="700">
-              {displayName}
-            </text>
-          )}
-
-          {/* TEAM NAME field — row 2 */}
-          {displayShipping && (
-            <text id="field-team" x="270" y="405" fill="#1a1a1a" className="font-sans" fontSize="22" fontWeight="700">
-              {displayShipping}
-            </text>
-          )}
-
-          {/* ROLE field — row 3 */}
-          {displayRole && (
-            <text id="field-role" x="245" y="470" fill="#1a1a1a" className="font-sans" fontSize="22" fontWeight="700">
-              {displayRole}
-            </text>
-          )}
-
-          {/* STACK field — row 4 */}
-          {displayTechStack && (
-            <text id="field-stack" x="255" y="532" fill="#1a1a1a" className="font-sans" fontSize="22" fontWeight="700">
-              {displayTechStack.slice(0, 30)}
-            </text>
-          )}
-
-          {/* FOCUS AREA / DOMAIN field — row 5 */}
-          {displayTitle && (
-            <text id="field-focus" x="310" y="597" fill="#1a1a1a" className="font-sans" fontSize="22" fontWeight="700">
-              {displayTitle}
-            </text>
-          )}
-
-          {/* X (TWITTER) field — bottom social row */}
-          {displayXHandle && (
-            <text id="field-twitter" x="400" y="730" fill="#ffe600" className="font-mono" fontSize="16" fontWeight="700">
-              {displayXHandle}
-            </text>
-          )}
-
-          {/* LOCATION / EMAIL field */}
-          {displayLocation && (
-            <text id="field-email" x="680" y="730" fill="#ffe600" className="font-mono" fontSize="16" fontWeight="700">
-              {displayLocation}
-            </text>
-          )}
-
-          {/* Holographic Foil Overlay */}
-          <HolographicFoil width={1536} height={1024} mouseX={mouseX} mouseY={mouseY} idSuffix="card-holo" />
         </g>
+
+        {/* Holographic Foil Overlay */}
+        <HolographicFoil width={width} height={height} mouseX={mouseX} mouseY={mouseY} idSuffix="card-holo" />
       </svg>
     );
   }
