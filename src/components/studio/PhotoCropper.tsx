@@ -93,7 +93,7 @@ export const PhotoCropper: React.FC<PhotoCropperProps> = ({
           <button
             type="button"
             onClick={handleTestPhotoPlacement}
-            className="text-[11px] font-mono text-[#ffe600] bg-[#ffe600]/10 hover:bg-[#ffe600]/20 border border-[#ffe600]/30 px-2.5 py-1 rounded-lg transition-all"
+            className="text-[11px] font-mono text-[#ffe600] bg-[#ffe600]/10 hover:bg-[#ffe600]/20 border border-[#ffe600]/30 px-2.5 py-1 rounded-lg transition-all cursor-pointer"
           >
             TEST PHOTO PLACEMENT
           </button>
@@ -120,10 +120,10 @@ export const PhotoCropper: React.FC<PhotoCropperProps> = ({
           onDragLeave={() => setIsDragging(false)}
           onDrop={handleDrop}
           onClick={() => fileInputRef.current?.click()}
-          className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all ${
+          className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all backdrop-blur-md ${
             isDragging
-              ? 'border-[#ffe600] bg-[#ffe600]/10 scale-[0.99]'
-              : 'border-[#ffe600]/30 hover:border-[#ffe600] bg-[#0f382a]/50 hover:bg-[#0f382a]'
+              ? 'border-[#ffe600] bg-[#ffe600]/20 scale-[0.99]'
+              : 'border-[#ffe600]/40 hover:border-[#ffe600] bg-[#0c3827]/40 hover:bg-[#0c3827]/70'
           }`}
         >
           <input
@@ -134,12 +134,12 @@ export const PhotoCropper: React.FC<PhotoCropperProps> = ({
             onChange={handleFileSelect}
             className="hidden"
           />
-          <div className="w-14 h-14 mx-auto rounded-full bg-[#ffe600]/10 border border-[#ffe600]/40 flex items-center justify-center text-[#ffe600] mb-3">
+          <div className="w-14 h-14 mx-auto rounded-full bg-[#ffe600]/20 border border-[#ffe600]/60 flex items-center justify-center text-[#ffe600] mb-3">
             <Upload className="w-7 h-7" />
           </div>
-          <p className="font-extrabold text-white text-base">Drop photo here or click to browse</p>
-          <p className="text-xs text-emerald-200/70 mt-1 font-mono">
-            JPG, PNG, WEBP & HEIC • Auto face crop
+          <p className="font-extrabold text-white text-base">Select image to upload</p>
+          <p className="text-xs text-emerald-200/80 mt-1 font-mono">
+            Drag & drop photo here or click to browse (JPG, PNG, WEBP)
           </p>
         </div>
       ) : (
@@ -150,7 +150,7 @@ export const PhotoCropper: React.FC<PhotoCropperProps> = ({
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
             onMouseLeave={handleMouseUp}
-            className="relative w-full h-56 bg-black/40 rounded-xl overflow-hidden cursor-grab active:cursor-grabbing border border-[#ffe600]/30 flex items-center justify-center"
+            className="relative w-full h-56 bg-[#0c3827]/60 backdrop-blur-md rounded-xl overflow-hidden cursor-grab active:cursor-grabbing border-2 border-[#ffe600]/40 flex items-center justify-center"
           >
             <img
               src={photoUrl}
@@ -160,7 +160,7 @@ export const PhotoCropper: React.FC<PhotoCropperProps> = ({
                 transform: `translate(${cropPos.x}px, ${cropPos.y}px) scale(${cropPos.zoom})`,
               }}
             />
-            <div className="absolute top-2 right-2 bg-black/70 px-2 py-1 rounded text-[10px] font-mono text-[#ffe600]">
+            <div className="absolute top-2 right-2 bg-black/70 px-2.5 py-1 rounded-md text-[10px] font-mono text-[#ffe600] font-bold">
               Drag to reposition photo
             </div>
           </div>
@@ -178,7 +178,7 @@ export const PhotoCropper: React.FC<PhotoCropperProps> = ({
                 onChange={(e) => onChangeCrop({ ...cropPos, zoom: parseFloat(e.target.value) })}
                 className="w-full accent-[#ffe600] bg-emerald-950 h-1.5 rounded-lg cursor-pointer"
               />
-              <span className="font-mono text-xs text-[#ffe600] w-12 text-right">
+              <span className="font-mono text-xs text-[#ffe600] w-12 text-right font-bold">
                 {Math.round(cropPos.zoom * 100)}%
               </span>
             </div>
@@ -186,14 +186,14 @@ export const PhotoCropper: React.FC<PhotoCropperProps> = ({
             <div className="flex items-center gap-2">
               <button
                 onClick={() => onChangeCrop({ x: 0, y: 0, zoom: 1 })}
-                className="p-2 rounded-lg bg-[#0c3827] text-white hover:bg-[#0f382a] border border-[#ffe600]/30 transition-all text-xs flex items-center gap-1 font-mono"
+                className="p-2 rounded-lg bg-[#0c3827] text-white hover:bg-[#0f382a] border border-[#ffe600]/30 transition-all text-xs flex items-center gap-1 font-mono cursor-pointer"
                 title="Reset Crop"
               >
                 <RotateCcw className="w-3.5 h-3.5" /> Reset
               </button>
               <button
                 onClick={() => fileInputRef.current?.click()}
-                className="px-3 py-2 rounded-lg bg-[#ffe600] text-[#0a231a] hover:bg-[#ffd700] transition-all text-xs font-bold font-sans"
+                className="px-3 py-2 rounded-lg bg-[#ffe600] text-[#0a231a] hover:bg-[#ffd700] transition-all text-xs font-bold font-sans cursor-pointer"
               >
                 Replace Photo
               </button>

@@ -15,36 +15,36 @@ interface CanonicalSvgRendererProps {
 // =====================================================
 // EXACT pixel positions measured from card.png (1536x1024)
 // =====================================================
-// Photo circle (decorative zigzag border in bottom-right):
-const PHOTO_CX = 1020;
+// Photo circle (decorative red/white zigzag border in bottom-right):
+const PHOTO_CX = 1148;
 const PHOTO_CY = 770;
-const PHOTO_R = 110;
+const PHOTO_R = 145;
 
 // Form field value positions — right after each label on the dotted line
-// NAME row: icon+label ends ~195px, dotted line baseline ~280
-const NAME_X = 200;
-const NAME_Y = 280;
+// Row 1 (NAME): icon+label at ~195px, dotted line baseline ~345
+const NAME_X = 260;
+const NAME_Y = 345;
 
-// TEAM NAME row: icon+label ends ~290px, dotted line baseline ~348
-const TEAM_X = 295;
-const TEAM_Y = 348;
+// Row 2 (TEAM NAME): icon+label at ~290px, dotted line baseline ~415
+const TEAM_X = 330;
+const TEAM_Y = 415;
 
-// ROLE row: icon+label ends ~195px, dotted line baseline ~415
-const ROLE_X = 200;
-const ROLE_Y = 415;
+// Row 3 (ROLE): icon+label at ~195px, dotted line baseline ~485
+const ROLE_X = 260;
+const ROLE_Y = 485;
 
-// STACK row: icon+label ends ~205px, dotted line baseline ~482
-const STACK_X = 210;
-const STACK_Y = 482;
+// Row 4 (STACK): icon+label at ~205px, dotted line baseline ~555
+const STACK_X = 260;
+const STACK_Y = 555;
 
-// FOCUS AREA / DOMAIN row: icon+label ends ~355px, dotted line baseline ~550
-const FOCUS_X = 360;
-const FOCUS_Y = 550;
+// Row 5 (FOCUS AREA / DOMAIN): icon+label at ~355px, dotted line baseline ~625
+const FOCUS_X = 400;
+const FOCUS_Y = 625;
 
 // Bottom social bar
-const SOCIAL_Y = 732;
+const SOCIAL_Y = 745;
 const TWITTER_X = 385;
-const EMAIL_X = 620;
+const EMAIL_X = 660;
 
 export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRendererProps>(
   ({ passData, mouseX = 0, mouseY = 0, onTriggerPhotoUpload }, ref) => {
