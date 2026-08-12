@@ -8,17 +8,8 @@ interface StudioHeroProps {
 }
 
 export const StudioHero: React.FC<StudioHeroProps> = ({ onNavigateToStudio }) => {
-  const handleGenerateClick = () => {
-    if (onNavigateToStudio) {
-      onNavigateToStudio();
-    } else {
-      const el = document.getElementById('studio');
-      el?.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
-    <section className="relative overflow-hidden bg-[#052e1b] min-h-[75vh] flex flex-col justify-between py-8 px-4 sm:px-8 border-b border-[#ffe600]/20 select-none">
+    <section className="relative overflow-hidden bg-[#052e1b] min-h-[calc(100vh-64px)] flex flex-col justify-between py-6 px-4 sm:px-8 border-b border-[#ffe600]/20 select-none">
       {/* Dull Blended Goa Beach Vector Background Image (Image 2) */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <img
@@ -31,8 +22,8 @@ export const StudioHero: React.FC<StudioHeroProps> = ({ onNavigateToStudio }) =>
       </div>
 
       {/* Main Foreground Content (Image 1 Title with Header & Bottom Artifacts Cropped Out) */}
-      <div className="relative z-10 max-w-5xl mx-auto text-center space-y-4 my-auto pt-2">
-        {/* Foreground Hacker House Title Image with Top Header Bar and Bottom Line Artifacts Removed via Clip-Path */}
+      <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6 my-auto pt-2">
+        {/* Foreground Hacker House Title Image */}
         <div className="relative inline-block w-full max-w-4xl mx-auto overflow-hidden">
           <img
             src="https://res.cloudinary.com/jpvad0av/image/upload/v1786528063/Screenshot_2026-08-12_143554.png"
@@ -47,18 +38,18 @@ export const StudioHero: React.FC<StudioHeroProps> = ({ onNavigateToStudio }) =>
         {/* Action Buttons Row under Hero */}
         <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
           <button
-            onClick={handleGenerateClick}
-            className="px-8 py-3.5 rounded-xl bg-[#ffe600] hover:bg-[#ffd700] text-[#052e1b] font-black text-base sm:text-lg tracking-widest uppercase shadow-xl hover:shadow-[#ffe600]/30 transition-all border border-[#ffe600]/60 inline-flex items-center gap-2 transform hover:scale-105 active:scale-95"
+            onClick={onNavigateToStudio}
+            className="px-8 py-4 rounded-2xl bg-[#ffe600] hover:bg-[#ffd700] text-[#052e1b] font-black text-base sm:text-xl tracking-widest uppercase shadow-2xl hover:shadow-[#ffe600]/40 transition-all border-2 border-white/20 inline-flex items-center gap-3 transform hover:scale-105 active:scale-95 cursor-pointer"
           >
-            <Sparkles className="w-5 h-5 text-[#052e1b]" />
+            <Sparkles className="w-6 h-6 text-[#052e1b]" />
             <span>GENERATE THE CARD</span>
-            <ArrowDown className="w-4 h-4 animate-bounce" />
+            <ArrowDown className="w-5 h-5 animate-bounce" />
           </button>
         </div>
       </div>
 
       {/* Footer Tagline Line */}
-      <div className="relative z-10 max-w-6xl mx-auto w-full flex items-center justify-between font-mono text-xs text-emerald-300/70 pt-6 border-t border-[#ffe600]/15">
+      <div className="relative z-10 max-w-6xl mx-auto w-full flex items-center justify-between font-mono text-xs text-emerald-300/70 pt-4 border-t border-[#ffe600]/15">
         <span>GOA, INDIA • 28 - 31 OCT 2026</span>
         <span className="text-[#ffe600] font-bold">#FrameInGoa</span>
         <span>2:47 PM STUDIO</span>
