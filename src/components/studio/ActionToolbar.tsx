@@ -5,7 +5,7 @@ import { downloadPassPng } from '@/lib/export-engine';
 import { shareToX } from '@/lib/share-x';
 import { PassData } from '@/types/pass';
 import confetti from 'canvas-confetti';
-import { Stamp, Download, Share2, Link as LinkIcon, Check, ShieldCheck } from 'lucide-react';
+import { Stamp, Download, Link as LinkIcon, Check, ShieldCheck } from 'lucide-react';
 
 interface ActionToolbarProps {
   passData: PassData;
@@ -88,48 +88,49 @@ export const ActionToolbar: React.FC<ActionToolbarProps> = ({
   };
 
   return (
-    <div className="space-y-3 max-w-2xl mx-auto">
+    <div className="space-y-4 max-w-2xl mx-auto px-2">
       {/* Primary Generator CTA Button */}
       <button
         onClick={handleGenerateOfficial}
-        className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#ff3b68] via-[#ffe600] to-[#ff3b68] text-[#0a231a] font-black text-lg sm:text-xl tracking-wider uppercase shadow-xl hover:shadow-[#ffe600]/30 transition-all transform hover:scale-[1.01] active:scale-[0.98] flex items-center justify-center gap-2 border-2 border-white/20"
+        className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#ff3b68] via-[#ffe600] to-[#ff3b68] text-[#0a231a] font-extrabold text-base sm:text-lg tracking-wider uppercase shadow-xl hover:shadow-[#ffe600]/20 transition-all transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 border border-white/30"
       >
-        <Stamp className="w-6 h-6 text-[#0a231a] animate-bounce" />
-        GENERATE OFFICIAL PASS & STAMP
+        <Stamp className="w-5 h-5 text-[#0a231a]" />
+        GENERATE OFFICIAL STAMP
       </button>
 
-      {/* Main Action Grid */}
+      {/* Main Action Grid - Equal Height & Single Line Alignment */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {/* Post on X with #FrameInGoa */}
+        {/* Post on X */}
         <button
           onClick={handlePostOnX}
-          className="w-full py-3.5 px-4 rounded-xl bg-black hover:bg-zinc-900 border border-[#ffe600]/40 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all hover:scale-[1.01]"
+          className="w-full h-12 px-4 rounded-xl bg-black hover:bg-zinc-900 border border-[#ffe600]/40 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all hover:border-[#ffe600] active:scale-[0.99] whitespace-nowrap"
         >
-          <svg className="w-4 h-4 fill-current text-white" viewBox="0 0 24 24">
+          <svg className="w-4 h-4 fill-current text-white flex-shrink-0" viewBox="0 0 24 24">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
           </svg>
-          Post on X with <span className="text-[#ffe600] font-mono">#FrameInGoa</span>
+          <span>Share on X</span>
+          <span className="text-[#ffe600] font-mono text-xs font-bold">#FrameInGoa</span>
         </button>
 
         {/* Download Ultra HD PNG */}
         <button
           onClick={handleDownloadPng}
           disabled={isExporting}
-          className="w-full py-3.5 px-4 rounded-xl bg-[#ffe600] hover:bg-[#ffd700] text-[#0a231a] font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition-all shadow-md hover:scale-[1.01] disabled:opacity-50"
+          className="w-full h-12 px-4 rounded-xl bg-[#ffe600] hover:bg-[#ffd700] text-[#0a231a] font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition-all shadow-md active:scale-[0.99] disabled:opacity-50 whitespace-nowrap"
         >
-          <Download className="w-5 h-5" />
-          {isExporting ? 'Exporting Ultra HD PNG...' : 'Download 2× Ultra HD PNG'}
+          <Download className="w-4 h-4 flex-shrink-0" />
+          <span>{isExporting ? 'Exporting...' : 'Download Ultra HD PNG'}</span>
         </button>
       </div>
 
       {/* Secondary Actions: Copy Link & Explicit Publish */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
         <button
           onClick={handleCopyLink}
           className="px-4 py-2 rounded-lg bg-[#0c3827] hover:bg-[#0f382a] border border-[#ffe600]/30 text-emerald-200 text-xs font-mono flex items-center gap-1.5 transition-all"
         >
           {copiedLink ? <Check className="w-4 h-4 text-emerald-400" /> : <LinkIcon className="w-4 h-4 text-[#ffe600]" />}
-          {copiedLink ? 'Pass URL Copied!' : 'Copy Share Link'}
+          {copiedLink ? 'Link Copied!' : 'Copy Share Link'}
         </button>
 
         <button
