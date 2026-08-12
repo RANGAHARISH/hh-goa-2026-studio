@@ -127,6 +127,7 @@ export const PhotoCropper: React.FC<PhotoCropperProps> = ({
           }`}
         >
           <input
+            id="hidden-photo-input"
             ref={fileInputRef}
             type="file"
             accept="image/jpeg,image/png,image/webp,image/heic,image/heif"

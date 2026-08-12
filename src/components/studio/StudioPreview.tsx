@@ -12,6 +12,7 @@ interface StudioPreviewProps {
   showStampAnimation: boolean;
   onTriggerStamp: () => void;
   onOpenPublishModal: () => void;
+  onTriggerPhotoUpload?: () => void;
 }
 
 export const StudioPreview: React.FC<StudioPreviewProps> = ({
@@ -20,6 +21,7 @@ export const StudioPreview: React.FC<StudioPreviewProps> = ({
   showStampAnimation,
   onTriggerStamp,
   onOpenPublishModal,
+  onTriggerPhotoUpload,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
@@ -44,8 +46,8 @@ export const StudioPreview: React.FC<StudioPreviewProps> = ({
             LIVE ULTRA-HD PREVIEW
           </h3>
         </div>
-        <span className="text-xs font-mono text-[#ffe600] bg-[#ffe600]/10 border border-[#ffe600]/30 px-2.5 py-0.5 rounded-full">
-          {passData.format.toUpperCase()}
+        <span className="text-xs font-mono text-[#ffe600] bg-[#ffe600]/10 border border-[#ffe600]/30 px-2.5 py-0.5 rounded-full font-bold">
+          1536×1024 CARD
         </span>
       </div>
 
@@ -65,6 +67,7 @@ export const StudioPreview: React.FC<StudioPreviewProps> = ({
           mouseX={mousePos.x}
           mouseY={mouseY(mousePos)}
           showStampAnimation={showStampAnimation}
+          onTriggerPhotoUpload={onTriggerPhotoUpload}
         />
       </div>
 

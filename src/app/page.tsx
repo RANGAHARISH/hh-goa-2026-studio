@@ -135,6 +135,7 @@ export default function PassStudioPage() {
                   showStampAnimation={showStampAnimation}
                   onTriggerStamp={handleTriggerStamp}
                   onOpenPublishModal={() => setIsPublishModalOpen(true)}
+                  onTriggerPhotoUpload={() => document.getElementById('hidden-photo-input')?.click()}
                 />
               </div>
             </div>
