@@ -1,22 +1,9 @@
 'use client';
 
 import React from 'react';
-import { ArrowDown, Sparkles, Ticket } from 'lucide-react';
+import { Ticket } from 'lucide-react';
 
-interface StudioHeroProps {
-  onNavigateToStudio?: () => void;
-}
-
-export const StudioHero: React.FC<StudioHeroProps> = ({ onNavigateToStudio }) => {
-  const handleGenerateClick = () => {
-    if (onNavigateToStudio) {
-      onNavigateToStudio();
-    } else {
-      const el = document.getElementById('studio');
-      el?.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
+export const StudioHero: React.FC = () => {
   return (
     <section className="relative overflow-hidden bg-[#052e1b] min-h-[75vh] flex flex-col justify-between py-8 px-4 sm:px-8 border-b border-[#ffe600]/20 select-none">
       {/* Dull Blended Goa Beach Vector Background Image (Image 2) */}
@@ -55,15 +42,6 @@ export const StudioHero: React.FC<StudioHeroProps> = ({ onNavigateToStudio }) =>
             <Ticket className="w-5 h-5 text-[#052e1b]" />
             <span>APPLY FOR HH GOA</span>
           </a>
-
-          <button
-            onClick={handleGenerateClick}
-            className="px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#ff3b68] via-[#ffe600] to-[#ff3b68] text-[#052e1b] font-black text-base sm:text-lg tracking-widest uppercase shadow-xl hover:shadow-[#ff3b68]/40 transition-all border-2 border-white/20 inline-flex items-center gap-2 transform hover:scale-105 active:scale-95"
-          >
-            <Sparkles className="w-5 h-5 text-[#052e1b]" />
-            <span>GENERATE BUILDER PASS</span>
-            <ArrowDown className="w-4 h-4 animate-bounce" />
-          </button>
         </div>
       </div>
 

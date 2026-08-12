@@ -1,14 +1,14 @@
 'use client';
 
 import React from 'react';
-import { Flame, Ticket, Sparkles } from 'lucide-react';
+import { Flame, Ticket } from 'lucide-react';
 
 interface StudioHeaderProps {
   onOpenHypeModal: () => void;
-  onNavigateToStudio: () => void;
+  onNavigateToStudio?: () => void;
 }
 
-export const StudioHeader: React.FC<StudioHeaderProps> = ({ onOpenHypeModal, onNavigateToStudio }) => {
+export const StudioHeader: React.FC<StudioHeaderProps> = ({ onOpenHypeModal }) => {
   return (
     <header className="sticky top-0 z-50 bg-[#052e1b]/95 backdrop-blur-md border-b border-[#ffe600]/20 text-white px-4 lg:px-8 py-3 transition-all">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -20,36 +20,27 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({ onOpenHypeModal, onN
           </div>
         </div>
 
-        {/* Top Right Action Buttons: CHECK HYPE, APPLY (Separate), GENERATE (Separate) */}
-        <div className="flex items-center gap-3 sm:gap-4">
+        {/* Top Right Action Buttons: CHECK HYPE and APPLY */}
+        <div className="flex items-center gap-4 sm:gap-6">
           {/* Check Hype Button */}
           <button
             onClick={onOpenHypeModal}
-            className="hidden sm:flex items-center gap-1.5 text-xs sm:text-sm font-mono font-bold text-white hover:text-[#ffe600] tracking-wider uppercase transition-colors"
+            className="flex items-center gap-1.5 text-xs sm:text-sm font-mono font-bold text-white hover:text-[#ffe600] tracking-wider uppercase transition-colors"
           >
             <Flame className="w-4 h-4 text-[#ff3b68] animate-pulse" />
             <span>CHECK HYPE</span>
           </button>
 
-          {/* Separate APPLY Button */}
+          {/* APPLY Button */}
           <a
             href="https://hacker-house-goa-2026.devfolio.co/?ref=932e66e3d1"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 sm:px-5 py-2 rounded-lg bg-[#ffe600] hover:bg-[#ffd700] text-[#052e1b] font-black text-xs sm:text-sm tracking-widest uppercase shadow-md hover:shadow-[#ffe600]/30 transition-all border border-[#ffe600]/60 flex items-center gap-1.5 transform hover:scale-105 active:scale-95"
+            className="px-5 py-2 rounded-lg bg-[#ffe600] hover:bg-[#ffd700] text-[#052e1b] font-black text-xs sm:text-sm tracking-widest uppercase shadow-md hover:shadow-[#ffe600]/30 transition-all border border-[#ffe600]/60 flex items-center gap-1.5 transform hover:scale-105 active:scale-95"
           >
-            <Ticket className="w-3.5 h-3.5 text-[#052e1b]" />
+            <Ticket className="w-4 h-4 text-[#052e1b]" />
             <span>APPLY</span>
           </a>
-
-          {/* Separate GENERATE Button */}
-          <button
-            onClick={onNavigateToStudio}
-            className="px-4 sm:px-5 py-2 rounded-lg bg-gradient-to-r from-[#ff3b68] via-[#ffe600] to-[#ff3b68] text-[#052e1b] font-black text-xs sm:text-sm tracking-widest uppercase shadow-md hover:shadow-[#ff3b68]/30 transition-all border border-white/30 flex items-center gap-1.5 transform hover:scale-105 active:scale-95"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#052e1b]" />
-            <span>GENERATE</span>
-          </button>
         </div>
       </div>
     </header>
