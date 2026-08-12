@@ -1,4 +1,4 @@
-export type PassFormat = 'builder-id' | 'boarding-pass' | 'pfp-frame';
+export type PassFormat = 'pfp-frame' | 'builder-id';
 
 export interface CropPosition {
   x: number; // offset X percentage (-50 to 50)

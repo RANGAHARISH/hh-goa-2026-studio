@@ -13,8 +13,8 @@ import { HypeModal } from '@/components/studio/HypeModal';
 import { PublishPassModal } from '@/components/studio/PublishPassModal';
 
 const INITIAL_PASS_DATA: PassData = {
-  publicPassId: 'HH26-7757GOA',
-  format: 'boarding-pass',
+  publicPassId: 'HHGOA-2026-7757',
+  format: 'pfp-frame',
   fullName: '',
   role: '',
   builderTitle: '',
@@ -44,6 +44,11 @@ export default function PassStudioPage() {
   const [showStampAnimation, setShowStampAnimation] = useState(false);
 
   const svgRef = useRef<SVGSVGElement | null>(null);
+  const studioRef = useRef<HTMLElement | null>(null);
+
+  const handleNavigateToStudio = () => {
+    studioRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   // Restore draft state from localStorage or initialize fresh client pass ID
   useEffect(() => {
@@ -51,7 +56,7 @@ export default function PassStudioPage() {
       const saved = localStorage.getItem('hh_goa_pass_draft');
       if (saved) {
         const parsed = JSON.parse(saved);
-        setPassData((prev) => ({ ...prev, ...parsed }));
+        setPassData((prev) => ({ ...prev, ...parsed, format: parsed.format === 'boarding-pass' ? 'pfp-frame' : parsed.format }));
       } else {
         setPassData((prev) => ({ ...prev, publicPassId: generatePassId() }));
       }
@@ -63,7 +68,6 @@ export default function PassStudioPage() {
   // Save changes to localStorage
   useEffect(() => {
     try {
-      // Don't save large base64 photo to localStorage to avoid QuotaExceeded
       const { photoUrl, ...rest } = passData;
       localStorage.setItem('hh_goa_pass_draft', JSON.stringify(rest));
     } catch (e) {
@@ -87,16 +91,16 @@ export default function PassStudioPage() {
   return (
     <div className="min-h-screen bg-[#071b14] text-white flex flex-col font-sans selection:bg-[#ffe600] selection:text-[#0a231a]">
       {/* Header Bar */}
-      <StudioHeader onOpenHypeModal={() => setIsHypeModalOpen(true)} />
+      <StudioHeader onOpenHypeModal={() => setIsHypeModalOpen(true)} onNavigateToStudio={handleNavigateToStudio} />
 
-      {/* Hero Banner */}
-      <StudioHero />
+      {/* Hero Banner with Blended Goa Beach Vector Artwork */}
+      <StudioHero onNavigateToStudio={handleNavigateToStudio} />
 
       {/* Format Selector Cards */}
       <FormatSelector currentFormat={passData.format} onSelectFormat={handleFormatSelect} />
 
       {/* Main Studio Two-Column Grid */}
-      <main className="max-w-7xl mx-auto px-4 py-6 w-full flex-1">
+      <main id="studio" ref={studioRef} className="max-w-7xl mx-auto px-4 py-6 w-full flex-1 scroll-mt-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Form Controls & Photo Upload (7 cols on desktop) */}
           <div className="lg:col-span-7 space-y-6 order-2 lg:order-1">

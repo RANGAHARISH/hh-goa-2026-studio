@@ -48,21 +48,17 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
     const cropOffsetX = ((cropPos?.x || 0) / 100) * 200;
     const cropOffsetY = ((cropPos?.y || 0) / 100) * 200;
 
-    // ViewBox Dimensions matching exact 3 SVG specification options:
-    // MODE 1: Boarding Pass -> 1080 x 566
-    // MODE 2: PFP Frame -> 1080 x 1080
-    // MODE 3: VIP Builder ID -> 1080 x 1440
+    // ViewBox Dimensions matching the 2 active modes:
+    // MODE 1: Profile Frame (pfp-frame) -> 1080 x 1080
+    // MODE 2: VIP Builder ID (builder-id) -> 1080 x 1440
     let width = 1080;
-    let height = 1440;
-    if (format === 'boarding-pass') {
-      width = 1080;
-      height = 566;
-    } else if (format === 'pfp-frame') {
-      width = 1080;
-      height = 1080;
-    } else if (format === 'builder-id') {
+    let height = 1080;
+    if (format === 'builder-id') {
       width = 1080;
       height = 1440;
+    } else {
+      width = 1080;
+      height = 1080;
     }
 
     return (
@@ -81,11 +77,7 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
             .font-sans { font-family: 'Inter', system-ui, sans-serif; }
           `}</style>
 
-          {/* Exact Photo ClipPaths for the 3 modes */}
-          <clipPath id="photo-clip-boarding">
-            <circle cx="270" cy="285" r="125" />
-          </clipPath>
-
+          {/* Exact Photo ClipPaths for the 2 modes */}
           <clipPath id="photo-clip-pfp">
             <circle cx="540" cy="540" r="230" />
           </clipPath>
@@ -96,98 +88,7 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
         </defs>
 
         {/* ------------------------------------------------------------------- */}
-        {/* MODE 1: BOARDING PASS (1080 x 566)                                  */}
-        {/* ------------------------------------------------------------------- */}
-        {format === 'boarding-pass' && (
-          <g id="boarding-pass-template">
-            {/* SVG Design Template */}
-            <image
-              href="https://res.cloudinary.com/jpvad0av/image/upload/v1786516212/boardingpass.svg"
-              width="1080"
-              height="566"
-              preserveAspectRatio="none"
-            />
-
-            {/* Photo Area inside SVG Group with clipPath */}
-            <g id="photo-area">
-              {photoUrl ? (
-                <image
-                  id="user-photo"
-                  href={photoUrl}
-                  x="145"
-                  y="160"
-                  width="250"
-                  height="250"
-                  clipPath="url(#photo-clip-boarding)"
-                  preserveAspectRatio="xMidYMin slice"
-                  transform={`translate(${cropOffsetX * 0.5}, ${cropOffsetY * 0.5}) scale(${cropScale})`}
-                  style={{ transformOrigin: '270px 285px' }}
-                />
-              ) : (
-                <g clipPath="url(#photo-clip-boarding)">
-                  <rect x="145" y="160" width="250" height="250" fill="#0c3827" />
-                  <text x="270" y="275" textAnchor="middle" fill="#ffe600" className="font-mono" fontSize="13" fontWeight="700">
-                    NO PHOTO UPLOADED
-                  </text>
-                  <text x="270" y="298" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="10">
-                    Upload photo in studio
-                  </text>
-                </g>
-              )}
-            </g>
-
-            {/* Left Photo Name & Title Overlay */}
-            <text id="field-name-left" x="270" y="440" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="20" fontWeight="800">
-              {displayName}
-            </text>
-            <text id="field-title-left" x="270" y="462" textAnchor="middle" fill="#ffe600" className="font-mono" fontSize="12" fontWeight="700">
-              ✦ {displayTitle.toUpperCase()} ✦
-            </text>
-
-            {/* Right Ticket Stub Dynamic Fields */}
-            <g id="stub-fields" transform="translate(480, 0)">
-              <text id="field-passenger-name" x="20" y="143" fill="#071b14" className="font-sans" fontSize="22" fontWeight="800">
-                {displayName}
-              </text>
-              <text id="field-role-location" x="20" y="203" fill="#071b14" className="font-sans" fontSize="15" fontWeight="700">
-                {displayRole}, {displayLocation}
-              </text>
-              <text id="field-twitter" x="280" y="203" fill="#071b14" className="font-sans" fontSize="15" fontWeight="700">
-                {displayXHandle}
-              </text>
-              <text id="field-currently-shipping" x="20" y="257" fill="#ff3b68" className="font-serif" fontSize="18" fontWeight="800">
-                {displayShipping}
-              </text>
-
-              {/* Dynamic QR Code Area */}
-              <g id="qr-area" transform="translate(20, 335)">
-                <QrCodeSvg value={passUrl} size={110} x={0} y={0} />
-
-                {/* Items Checklist Overlay */}
-                <g id="checklist-area" transform="translate(140, 0)">
-                  <text id="field-builder-title" x="110" y="24" textAnchor="middle" fill="#071b14" className="font-mono" fontSize="11" fontWeight="800">
-                    ⚡ {displayTitle}
-                  </text>
-                  <text id="field-item-1" x="36" y="50" fill="#071b14" className="font-mono" fontSize="10" fontWeight="700">
-                    • {item1}
-                  </text>
-                  <text id="field-item-2" x="36" y="70" fill="#071b14" className="font-mono" fontSize="10" fontWeight="700">
-                    • {item2}
-                  </text>
-                  <text id="field-item-3" x="36" y="90" fill="#071b14" className="font-mono" fontSize="10" fontWeight="700">
-                    • {item3}
-                  </text>
-                </g>
-              </g>
-            </g>
-
-            {/* Holographic Foil Overlay */}
-            <HolographicFoil width={1080} height={566} mouseX={mouseX} mouseY={mouseY} idSuffix="ticket-holo" />
-          </g>
-        )}
-
-        {/* ------------------------------------------------------------------- */}
-        {/* MODE 2: PFP FRAME (1080 x 1080 Square Design)                        */}
+        {/* MODE 1: PROFILE FRAME (1080 x 1080 Square Design)                    */}
         {/* ------------------------------------------------------------------- */}
         {format === 'pfp-frame' && (
           <g id="pfp-frame-template">
@@ -243,7 +144,7 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
         )}
 
         {/* ------------------------------------------------------------------- */}
-        {/* MODE 3: BUILDER ID / VIP PASS (1080 x 1440 Portrait Design)         */}
+        {/* MODE 2: BUILDER ID / VIP PASS (1080 x 1440 Portrait Design)         */}
         {/* ------------------------------------------------------------------- */}
         {format === 'builder-id' && (
           <g id="builder-id-template">

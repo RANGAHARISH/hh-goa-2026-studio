@@ -1,51 +1,42 @@
 'use client';
 
 import React from 'react';
-import { Sparkles, Flame, ShieldCheck, Ticket } from 'lucide-react';
+import { Flame, ArrowDown } from 'lucide-react';
 
 interface StudioHeaderProps {
   onOpenHypeModal: () => void;
+  onNavigateToStudio: () => void;
 }
 
-export const StudioHeader: React.FC<StudioHeaderProps> = ({ onOpenHypeModal }) => {
+export const StudioHeader: React.FC<StudioHeaderProps> = ({ onOpenHypeModal, onNavigateToStudio }) => {
   return (
-    <header className="sticky top-0 z-50 bg-[#071b14]/90 backdrop-blur-md border-b border-[#ffe600]/20 text-white px-4 lg:px-8 py-3 transition-all">
+    <header className="sticky top-0 z-50 bg-[#052e1b]/95 backdrop-blur-md border-b border-[#ffe600]/20 text-white px-4 lg:px-8 py-3 transition-all">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        {/* Brand Logo */}
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rx-lg bg-gradient-to-tr from-[#ffe600] to-[#ff3b68] text-[#0a231a] flex items-center justify-center font-black text-xl shadow-lg rounded-lg">
-            HH
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-extrabold tracking-wide text-lg text-white">Frame In Goa</span>
-              <span className="bg-[#ff3b68] text-white text-[10px] font-mono px-1.5 py-0.5 rounded font-bold">2026</span>
-            </div>
-            <p className="text-xs text-[#ffe600]/80 font-mono hidden sm:block">
-              HOLOGRAPHIC BUILDER PASSPORT STUDIO
-            </p>
+        {/* Top Left Logo: 2:47PM STUDIO */}
+        <div className="flex items-center gap-2">
+          <div className="font-extrabold text-[#ffe600] font-mono text-xl sm:text-2xl tracking-tighter flex items-center gap-1">
+            <span>2:47PM</span>
+            <span className="text-white text-xs sm:text-sm font-sans tracking-widest block uppercase font-bold">STUDIO</span>
           </div>
         </div>
 
-        {/* Header Action Buttons */}
-        <div className="flex items-center gap-2 sm:gap-4">
+        {/* Top Right Action Buttons: CHECK HYPE & APPLY */}
+        <div className="flex items-center gap-4 sm:gap-6">
           <button
             onClick={onOpenHypeModal}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#ffe600]/10 hover:bg-[#ffe600]/20 border border-[#ffe600]/40 text-[#ffe600] font-mono text-xs sm:text-sm font-semibold transition-all hover:scale-105 active:scale-95"
+            className="flex items-center gap-1.5 text-xs sm:text-sm font-mono font-bold text-white hover:text-[#ffe600] tracking-wider uppercase transition-colors"
           >
             <Flame className="w-4 h-4 text-[#ff3b68] animate-pulse" />
-            <span>Check Hype</span>
+            <span>CHECK HYPE</span>
           </button>
 
-          <a
-            href="https://hhgoa.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden md:flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#ffe600] text-[#0a231a] font-bold text-xs sm:text-sm hover:bg-[#ffd700] transition-all shadow-md hover:shadow-[#ffe600]/20"
+          <button
+            onClick={onNavigateToStudio}
+            className="px-5 py-2 rounded-lg bg-[#ffe600] hover:bg-[#ffd700] text-[#052e1b] font-black text-xs sm:text-sm tracking-widest uppercase shadow-lg hover:shadow-[#ffe600]/30 transition-all border-2 border-[#052e1b] flex items-center gap-1 transform hover:scale-105 active:scale-95"
           >
-            <Ticket className="w-4 h-4" />
-            <span>HHGOA.COM</span>
-          </a>
+            <span>APPLY & GENERATE</span>
+            <ArrowDown className="w-4 h-4" />
+          </button>
         </div>
       </div>
     </header>
