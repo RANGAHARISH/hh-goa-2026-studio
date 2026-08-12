@@ -47,7 +47,7 @@ export const StudioHero: React.FC<StudioHeroProps> = ({ onNavigateToStudio }) =>
         {/* Action Buttons Row under Hero */}
         <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
           <a
-            href="https://hhgoa.com"
+            href="https://hacker-house-goa-2026.devfolio.co/?ref=932e66e3d1"
             target="_blank"
             rel="noopener noreferrer"
             className="px-8 py-3.5 rounded-xl bg-[#ffe600] hover:bg-[#ffd700] text-[#052e1b] font-black text-base sm:text-lg tracking-widest uppercase shadow-xl hover:shadow-[#ffe600]/30 transition-all border border-[#ffe600]/60 inline-flex items-center gap-2 transform hover:scale-105 active:scale-95"

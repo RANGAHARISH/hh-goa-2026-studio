@@ -33,7 +33,7 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({ onOpenHypeModal, onN
 
           {/* Separate APPLY Button */}
           <a
-            href="https://hhgoa.com"
+            href="https://hacker-house-goa-2026.devfolio.co/?ref=932e66e3d1"
             target="_blank"
             rel="noopener noreferrer"
             className="px-4 sm:px-5 py-2 rounded-lg bg-[#ffe600] hover:bg-[#ffd700] text-[#052e1b] font-black text-xs sm:text-sm tracking-widest uppercase shadow-md hover:shadow-[#ffe600]/30 transition-all border border-[#ffe600]/60 flex items-center gap-1.5 transform hover:scale-105 active:scale-95"
