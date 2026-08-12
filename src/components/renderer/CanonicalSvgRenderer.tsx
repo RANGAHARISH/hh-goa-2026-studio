@@ -12,6 +12,40 @@ interface CanonicalSvgRendererProps {
   onTriggerPhotoUpload?: () => void;
 }
 
+// =====================================================
+// EXACT pixel positions measured from card.png (1536x1024)
+// =====================================================
+// Photo circle (decorative zigzag border in bottom-right):
+const PHOTO_CX = 1020;
+const PHOTO_CY = 770;
+const PHOTO_R = 110;
+
+// Form field value positions — right after each label on the dotted line
+// NAME row: icon+label ends ~195px, dotted line baseline ~280
+const NAME_X = 200;
+const NAME_Y = 280;
+
+// TEAM NAME row: icon+label ends ~290px, dotted line baseline ~348
+const TEAM_X = 295;
+const TEAM_Y = 348;
+
+// ROLE row: icon+label ends ~195px, dotted line baseline ~415
+const ROLE_X = 200;
+const ROLE_Y = 415;
+
+// STACK row: icon+label ends ~205px, dotted line baseline ~482
+const STACK_X = 210;
+const STACK_Y = 482;
+
+// FOCUS AREA / DOMAIN row: icon+label ends ~355px, dotted line baseline ~550
+const FOCUS_X = 360;
+const FOCUS_Y = 550;
+
+// Bottom social bar
+const SOCIAL_Y = 732;
+const TWITTER_X = 385;
+const EMAIL_X = 620;
+
 export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRendererProps>(
   ({ passData, mouseX = 0, mouseY = 0, onTriggerPhotoUpload }, ref) => {
     const {
@@ -26,229 +60,123 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
       techStack = '',
     } = passData;
 
-    const displayName = fullName.trim() ? fullName.toUpperCase() : '';
-    const displayTeamName = shippingStatus.trim() ? shippingStatus : '';
-    const displayRole = role.trim() ? role : '';
-    const displayStack = techStack.trim() ? techStack : '';
-    const displayFocus = builderTitle.trim() ? builderTitle : '';
-    const displayXHandle = xHandle.trim() ? `@${xHandle.replace('@', '')}` : '';
-    const displayEmail = location.trim() ? location : '';
-
     // Compute Crop Image Transform
     const cropScale = cropPos?.zoom || 1;
-    const cropOffsetX = ((cropPos?.x || 0) / 100) * 130;
-    const cropOffsetY = ((cropPos?.y || 0) / 100) * 130;
+    const cropOffsetX = ((cropPos?.x || 0) / 100) * PHOTO_R;
+    const cropOffsetY = ((cropPos?.y || 0) / 100) * PHOTO_R;
 
-    // Native Dimensions of card.png: 1536 x 1024
-    const width = 1536;
-    const height = 1024;
-
-    // =====================================================
-    // EXACT circular photo frame position on card.png
-    // The decorative red/gold bordered circle in bottom-right
-    // Measured from the card template image:
-    // Center: (1080, 775), Radius: 120
-    // =====================================================
-    const photoCx = 1080;
-    const photoCy = 775;
-    const photoR = 120;
-
-    // =====================================================
-    // TEXT FIELD POSITIONS — measured from the card.png
-    // Each row has an icon + label, then a dotted line area
-    // The text values go ON TOP of those dotted lines
-    // =====================================================
-    // Row positions (x is where the dotted line starts, y is baseline)
-    const fieldX = 220;      // x position after the icon+label
-    const nameY = 295;       // NAME row baseline
-    const teamY = 360;       // TEAM NAME row baseline
-    const roleY = 425;       // ROLE row baseline
-    const stackY = 490;      // STACK row baseline
-    const focusY = 560;      // FOCUS AREA / DOMAIN row baseline
-
-    // Bottom social bar positions
-    const socialY1 = 735;    // X (TWITTER) / EMAIL row
-    const socialX1 = 395;    // X handle position (after icon)
-    const socialX2 = 630;    // EMAIL position (after icon)
+    const W = 1536;
+    const H = 1024;
 
     return (
       <svg
         ref={ref}
         xmlns="http://www.w3.org/2000/svg"
-        viewBox={`0 0 ${width} ${height}`}
+        xmlnsXlink="http://www.w3.org/1999/xlink"
+        viewBox={`0 0 ${W} ${H}`}
         className="w-full h-auto drop-shadow-2xl select-none rounded-xl overflow-hidden"
         style={{ backgroundColor: '#071b14' }}
       >
         <defs>
           <style>{`
-            @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,400&family=Inter:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap');
-            .font-serif { font-family: 'Fraunces', Georgia, serif; }
-            .font-mono { font-family: 'Space Mono', monospace; }
-            .font-sans { font-family: 'Inter', system-ui, sans-serif; }
+            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+            .val { font-family: 'Inter', system-ui, sans-serif; fill: #1a0800; }
+            .val-social { font-family: 'Space Mono', monospace; fill: #ffe600; }
           `}</style>
 
-          {/* Precise Photo ClipPath matching the card.png circular frame */}
-          <clipPath id="photo-clip-card">
-            <circle cx={photoCx} cy={photoCy} r={photoR} />
+          {/* Clip mask for circular photo frame */}
+          <clipPath id="photo-clip">
+            <circle cx={PHOTO_CX} cy={PHOTO_CY} r={PHOTO_R} />
           </clipPath>
         </defs>
 
-        {/* Background Card Template Image */}
+        {/* ===== LAYER 1: Card Template Background ===== */}
         <image
           href="https://res.cloudinary.com/jpvad0av/image/upload/v1786553006/card.png"
-          width={width}
-          height={height}
-          preserveAspectRatio="none"
+          x="0" y="0" width={W} height={H}
+          preserveAspectRatio="xMidYMid slice"
         />
 
-        {/* ======== DYNAMIC TEXT FIELDS ON DOTTED LINES ======== */}
+        {/* ===== LAYER 2: Dynamic Text Values on Dotted Lines ===== */}
 
-        {/* 1. NAME — on the dotted line after "NAME" label */}
-        {displayName && (
-          <text
-            x={fieldX}
-            y={nameY}
-            fill="#1a0a00"
-            className="font-sans"
-            fontSize="24"
-            fontWeight="800"
-            letterSpacing="1"
-          >
-            {displayName}
+        {/* NAME value */}
+        {fullName.trim() && (
+          <text x={NAME_X} y={NAME_Y} className="val" fontSize="24" fontWeight="700">
+            {fullName}
           </text>
         )}
 
-        {/* 2. TEAM NAME — on the dotted line after "TEAM NAME" label */}
-        {displayTeamName && (
-          <text
-            x={fieldX + 60}
-            y={teamY}
-            fill="#1a0a00"
-            className="font-sans"
-            fontSize="22"
-            fontWeight="700"
-          >
-            {displayTeamName}
+        {/* TEAM NAME value */}
+        {shippingStatus.trim() && (
+          <text x={TEAM_X} y={TEAM_Y} className="val" fontSize="22" fontWeight="700">
+            {shippingStatus}
           </text>
         )}
 
-        {/* 3. ROLE — on the dotted line after "ROLE" label */}
-        {displayRole && (
-          <text
-            x={fieldX}
-            y={roleY}
-            fill="#1a0a00"
-            className="font-sans"
-            fontSize="22"
-            fontWeight="700"
-          >
-            {displayRole}
+        {/* ROLE value */}
+        {role.trim() && (
+          <text x={ROLE_X} y={ROLE_Y} className="val" fontSize="22" fontWeight="700">
+            {role}
           </text>
         )}
 
-        {/* 4. STACK — on the dotted line after "STACK" label */}
-        {displayStack && (
-          <text
-            x={fieldX + 20}
-            y={stackY}
-            fill="#1a0a00"
-            className="font-sans"
-            fontSize="22"
-            fontWeight="700"
-          >
-            {displayStack.slice(0, 30)}
+        {/* STACK value */}
+        {techStack.trim() && (
+          <text x={STACK_X} y={STACK_Y} className="val" fontSize="22" fontWeight="700">
+            {techStack.length > 28 ? techStack.slice(0, 28) + '…' : techStack}
           </text>
         )}
 
-        {/* 5. FOCUS AREA / DOMAIN — on the dotted line after label */}
-        {displayFocus && (
-          <text
-            x={fieldX + 140}
-            y={focusY}
-            fill="#1a0a00"
-            className="font-sans"
-            fontSize="22"
-            fontWeight="700"
-          >
-            {displayFocus}
+        {/* FOCUS AREA / DOMAIN value */}
+        {builderTitle.trim() && (
+          <text x={FOCUS_X} y={FOCUS_Y} className="val" fontSize="22" fontWeight="700">
+            {builderTitle}
           </text>
         )}
-
-        {/* ======== BOTTOM SOCIAL BAR ======== */}
 
         {/* X (TWITTER) handle */}
-        {displayXHandle && (
-          <text
-            x={socialX1}
-            y={socialY1}
-            fill="#ffe600"
-            className="font-mono"
-            fontSize="17"
-            fontWeight="700"
-          >
-            {displayXHandle}
+        {xHandle.trim() && (
+          <text x={TWITTER_X} y={SOCIAL_Y} className="val-social" fontSize="16" fontWeight="700">
+            @{xHandle.replace('@', '')}
           </text>
         )}
 
         {/* EMAIL */}
-        {displayEmail && (
-          <text
-            x={socialX2}
-            y={socialY1}
-            fill="#ffe600"
-            className="font-mono"
-            fontSize="17"
-            fontWeight="700"
-          >
-            {displayEmail}
+        {location.trim() && (
+          <text x={EMAIL_X} y={SOCIAL_Y} className="val-social" fontSize="16" fontWeight="700">
+            {location}
           </text>
         )}
 
-        {/* ======== PHOTO AREA ======== */}
-        <g id="photo-area" className="cursor-pointer" onClick={onTriggerPhotoUpload}>
+        {/* ===== LAYER 3: Photo in Circular Frame ===== */}
+        <g id="photo-area" style={{ cursor: 'pointer' }} onClick={onTriggerPhotoUpload}>
           {photoUrl ? (
             <image
-              id="user-photo"
               href={photoUrl}
-              x={photoCx - photoR}
-              y={photoCy - photoR}
-              width={photoR * 2}
-              height={photoR * 2}
-              clipPath="url(#photo-clip-card)"
+              x={PHOTO_CX - PHOTO_R}
+              y={PHOTO_CY - PHOTO_R}
+              width={PHOTO_R * 2}
+              height={PHOTO_R * 2}
+              clipPath="url(#photo-clip)"
               preserveAspectRatio="xMidYMid slice"
               transform={`translate(${cropOffsetX}, ${cropOffsetY}) scale(${cropScale})`}
-              style={{ transformOrigin: `${photoCx}px ${photoCy}px` }}
+              style={{ transformOrigin: `${PHOTO_CX}px ${PHOTO_CY}px` }}
             />
           ) : (
-            <g clipPath="url(#photo-clip-card)" className="cursor-pointer">
-              <rect
-                x={photoCx - photoR}
-                y={photoCy - photoR}
-                width={photoR * 2}
-                height={photoR * 2}
-                fill="#1a3a2a"
-                opacity="0.85"
-              />
-              <text x={photoCx} y={photoCy - 8} textAnchor="middle" fill="#ffe600" className="font-mono" fontSize="16" fontWeight="700">
+            <g clipPath="url(#photo-clip)" style={{ cursor: 'pointer' }}>
+              <rect x={PHOTO_CX - PHOTO_R} y={PHOTO_CY - PHOTO_R} width={PHOTO_R * 2} height={PHOTO_R * 2} fill="#1a3a2a" opacity="0.8" />
+              <text x={PHOTO_CX} y={PHOTO_CY - 6} textAnchor="middle" fill="#ffe600" fontFamily="'Space Mono', monospace" fontSize="16" fontWeight="700">
                 TAP TO UPLOAD
               </text>
-              <text x={photoCx} y={photoCy + 16} textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="13" opacity="0.8">
+              <text x={PHOTO_CX} y={PHOTO_CY + 18} textAnchor="middle" fill="#fff" fontFamily="'Inter', sans-serif" fontSize="13" opacity="0.8">
                 Your photo here
               </text>
             </g>
           )}
-
-          {/* Upload Photo Badge below the circular frame */}
-          <g id="upload-badge" transform={`translate(${photoCx}, ${photoCy + photoR + 18})`}>
-            <rect x="-65" y="-14" width="130" height="28" rx="14" fill="#ffe600" stroke="#052e1b" strokeWidth="2" />
-            <text x="0" y="4" textAnchor="middle" fill="#052e1b" className="font-mono" fontSize="12" fontWeight="800">
-              📷 UPLOAD PIC
-            </text>
-          </g>
         </g>
 
-        {/* Holographic Foil Overlay */}
-        <HolographicFoil width={width} height={height} mouseX={mouseX} mouseY={mouseY} idSuffix="card-holo" />
+        {/* ===== LAYER 4: Holographic Foil ===== */}
+        <HolographicFoil width={W} height={H} mouseX={mouseX} mouseY={mouseY} idSuffix="card-holo" />
       </svg>
     );
   }

@@ -1,167 +1,124 @@
 /**
- * Converts an external image URL to a base64 data URL.
- * This is needed because SVG-to-canvas export fails with cross-origin images.
+ * Fetches an image URL and converts it to a base64 data URL.
+ * Falls back to the original URL if fetch fails.
  */
-async function imageUrlToDataUrl(url: string): Promise<string> {
+async function toDataUrl(url: string): Promise<string> {
+  // Skip if already a data URL
+  if (url.startsWith('data:')) return url;
   try {
-    const response = await fetch(url, { mode: 'cors' });
-    const blob = await response.blob();
-    return new Promise((resolve, reject) => {
+    const res = await fetch(url, { mode: 'cors' });
+    const blob = await res.blob();
+    return await new Promise<string>((resolve, reject) => {
       const reader = new FileReader();
       reader.onloadend = () => resolve(reader.result as string);
       reader.onerror = reject;
       reader.readAsDataURL(blob);
     });
-  } catch (e) {
-    // If CORS fetch fails, try via a proxy or return the original URL
-    console.warn('Failed to convert image to data URL:', url, e);
-    return url;
+  } catch {
+    return url; // fallback
   }
 }
 
 /**
- * Inline all external <image> href attributes in the SVG clone
- * by converting them to base64 data URLs for export.
+ * Walk every <image> element in the cloned SVG and replace
+ * external href URLs with inline base64 data URLs.
  */
-async function inlineExternalImages(svgClone: SVGSVGElement): Promise<void> {
-  const imageElements = svgClone.querySelectorAll('image');
-  const promises: Promise<void>[] = [];
-
-  imageElements.forEach((imgEl) => {
-    const href = imgEl.getAttribute('href') || imgEl.getAttributeNS('http://www.w3.org/1999/xlink', 'href');
-    if (href && (href.startsWith('http://') || href.startsWith('https://'))) {
-      promises.push(
-        imageUrlToDataUrl(href).then((dataUrl) => {
-          imgEl.setAttribute('href', dataUrl);
-          // Also set xlink:href for broader SVG compatibility
-          imgEl.setAttributeNS('http://www.w3.org/1999/xlink', 'href', dataUrl);
-        })
-      );
-    }
-  });
-
-  await Promise.all(promises);
-}
-
-/**
- * Inline all @import CSS font rules by fetching them and embedding as <style> blocks.
- */
-async function inlineFonts(svgClone: SVGSVGElement): Promise<void> {
-  const styleElements = svgClone.querySelectorAll('style');
-  for (const styleEl of Array.from(styleElements)) {
-    const cssText = styleEl.textContent || '';
-    // Extract @import url('...') patterns
-    const importMatch = cssText.match(/@import\s+url\(['"]?([^'")\s]+)['"]?\)/);
-    if (importMatch && importMatch[1]) {
-      try {
-        const fontCssUrl = importMatch[1];
-        const res = await fetch(fontCssUrl);
-        const fontCss = await res.text();
-
-        // Fetch each font file referenced in the CSS and convert to data URL
-        const fontFaceRegex = /url\(([^)]+)\)\s*format\(['"]?(\w+)['"]?\)/g;
-        let inlinedCss = fontCss;
-        const fontUrls: { original: string; url: string }[] = [];
-
-        let match;
-        while ((match = fontFaceRegex.exec(fontCss)) !== null) {
-          fontUrls.push({ original: match[0], url: match[1] });
-        }
-
-        // For performance, we'll just use the CSS as-is with external font URLs
-        // The fonts will render correctly in the browser canvas
-        const newCss = cssText.replace(/@import\s+url\([^)]+\)\s*;?/, '') + '\n' + fontCss;
-        styleEl.textContent = newCss;
-      } catch (e) {
-        console.warn('Failed to inline fonts:', e);
+async function inlineAllImages(svg: SVGSVGElement): Promise<void> {
+  const imgs = svg.querySelectorAll('image');
+  await Promise.all(
+    Array.from(imgs).map(async (el) => {
+      const href =
+        el.getAttribute('href') ||
+        el.getAttributeNS('http://www.w3.org/1999/xlink', 'href') ||
+        '';
+      if (href.startsWith('http')) {
+        const dataUrl = await toDataUrl(href);
+        el.setAttribute('href', dataUrl);
+        el.removeAttributeNS('http://www.w3.org/1999/xlink', 'href');
       }
-    }
-  }
+    })
+  );
 }
 
-export interface ExportOptions {
-  scale?: number;
-  fileName?: string;
+/**
+ * Inline @import font CSS so text renders in the exported image.
+ */
+async function inlineFontCss(svg: SVGSVGElement): Promise<void> {
+  for (const styleEl of Array.from(svg.querySelectorAll('style'))) {
+    const css = styleEl.textContent || '';
+    const m = css.match(/@import\s+url\(['"]?([^'")\s]+)['"]?\)/);
+    if (m?.[1]) {
+      try {
+        const fontCss = await (await fetch(m[1])).text();
+        styleEl.textContent = css.replace(/@import[^;]+;?/, '') + '\n' + fontCss;
+      } catch { /* ignore */ }
+    }
+  }
 }
 
 export async function exportSvgToCanvas(
   svgElement: SVGSVGElement,
   scale = 2
 ): Promise<{ canvas: HTMLCanvasElement; blob: Blob }> {
-  // Clone SVG element to isolate modification
-  const svgClone = svgElement.cloneNode(true) as SVGSVGElement;
+  const clone = svgElement.cloneNode(true) as SVGSVGElement;
 
-  // Read viewBox dimensions or bounding rect
-  const viewBox = svgElement.viewBox.baseVal;
-  const width = viewBox && viewBox.width ? viewBox.width : svgElement.clientWidth || 1536;
-  const height = viewBox && viewBox.height ? viewBox.height : svgElement.clientHeight || 1024;
+  const vb = svgElement.viewBox.baseVal;
+  const w = vb?.width || svgElement.clientWidth || 1536;
+  const h = vb?.height || svgElement.clientHeight || 1024;
+  const tw = Math.round(w * scale);
+  const th = Math.round(h * scale);
 
-  const targetWidth = Math.round(width * scale);
-  const targetHeight = Math.round(height * scale);
+  clone.setAttribute('width', String(w));
+  clone.setAttribute('height', String(h));
+  clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
 
-  svgClone.setAttribute('width', `${width}`);
-  svgClone.setAttribute('height', `${height}`);
-  svgClone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-  svgClone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
+  // Critical: convert all external images to base64 so canvas doesn't taint
+  await inlineAllImages(clone);
+  await inlineFontCss(clone);
 
-  // Inline all external images as base64 data URLs (critical for CORS-safe export)
-  await inlineExternalImages(svgClone);
-
-  // Inline font CSS
-  await inlineFonts(svgClone);
-
-  const svgData = new XMLSerializer().serializeToString(svgClone);
+  const svgData = new XMLSerializer().serializeToString(clone);
   const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
   const svgUrl = URL.createObjectURL(svgBlob);
 
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.crossOrigin = 'anonymous';
-
     img.onload = () => {
       const canvas = document.createElement('canvas');
-      canvas.width = targetWidth;
-      canvas.height = targetHeight;
-      const ctx = canvas.getContext('2d');
-
-      if (!ctx) {
-        URL.revokeObjectURL(svgUrl);
-        reject(new Error('Could not get 2D context for canvas export'));
-        return;
-      }
-
+      canvas.width = tw;
+      canvas.height = th;
+      const ctx = canvas.getContext('2d')!;
+      if (!ctx) { URL.revokeObjectURL(svgUrl); reject(new Error('No 2D ctx')); return; }
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
-
-      canvas.toBlob((blob) => {
-        URL.revokeObjectURL(svgUrl);
-        if (blob) {
-          resolve({ canvas, blob });
-        } else {
-          reject(new Error('Canvas blob generation failed'));
-        }
-      }, 'image/png', 1.0);
+      ctx.drawImage(img, 0, 0, tw, th);
+      canvas.toBlob(
+        (blob) => {
+          URL.revokeObjectURL(svgUrl);
+          blob ? resolve({ canvas, blob }) : reject(new Error('Blob failed'));
+        },
+        'image/png',
+        1.0
+      );
     };
-
-    img.onerror = (err) => {
-      URL.revokeObjectURL(svgUrl);
-      reject(err);
-    };
-
+    img.onerror = (err) => { URL.revokeObjectURL(svgUrl); reject(err); };
     img.src = svgUrl;
   });
 }
 
-export async function downloadPassPng(svgElement: SVGSVGElement, fileName = 'HH-Goa-2026-Passport.png'): Promise<Blob> {
+export async function downloadPassPng(
+  svgElement: SVGSVGElement,
+  fileName = 'HH-Goa-2026-BuilderCard.png'
+): Promise<Blob> {
   const { blob } = await exportSvgToCanvas(svgElement, 2);
-  const downloadUrl = URL.createObjectURL(blob);
+  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = downloadUrl;
+  a.href = url;
   a.download = fileName;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(downloadUrl), 5000);
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
   return blob;
 }
