@@ -32,10 +32,10 @@ const TEAM_Y = 430;
 const ROLE_Y = 515;
 const STACK_Y = 585;
 
-// Bottom social bar
-const SOCIAL_Y = 750;
-const TWITTER_X = 385;
-const EMAIL_X = 660;
+// Bottom social bar (user input positions)
+const SOCIAL_Y = 745;
+const TWITTER_X = 245;
+const EMAIL_X = 520;
 
 export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRendererProps>(
   ({ passData, mouseX = 0, mouseY = 0, onTriggerPhotoUpload }, ref) => {
@@ -80,12 +80,23 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
           </clipPath>
         </defs>
 
-        {/* ===== LAYER 1: Background Template Image (1-to-1 viewBox mapping) ===== */}
+        {/* ===== LAYER 1: Background Template Image ===== */}
         <image
           href="https://res.cloudinary.com/jpvad0av/image/upload/v1786553006/card.png"
           x="0" y="0" width={W} height={H}
           preserveAspectRatio="none"
         />
+
+        {/* ===== COVER PATCHES: Erase Unused Printed Text from Background Image ===== */}
+
+        {/* Erase printed FOCUS AREA / DOMAIN row from parchment background */}
+        <rect x="120" y="605" width="460" height="55" fill="#f2e4c2" />
+
+        {/* Erase unused social labels (INSTAGRAM, LINKEDIN, GITHUB) */}
+        <rect x="210" y="765" width="220" height="115" fill="#071b14" />
+
+        {/* Erase unused WEBSITE / PORTFOLIO label */}
+        <rect x="480" y="765" width="260" height="115" fill="#071b14" />
 
         {/* ===== LAYER 2: Dynamic Text Values on Dotted Lines ===== */}
 
@@ -117,18 +128,26 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
           </text>
         )}
 
-        {/* X (TWITTER) handle */}
+        {/* X (TWITTER) USERNAME replacing printed label */}
         {xHandle.trim() && (
-          <text x={TWITTER_X} y={SOCIAL_Y} className="val-social" fontSize="16" fontWeight="700">
-            @{xHandle.replace('@', '')}
-          </text>
+          <g id="x-social-replaced">
+            {/* Erase printed X (TWITTER) text */}
+            <rect x="240" y="725" width="130" height="30" fill="#071b14" />
+            <text x={TWITTER_X} y={SOCIAL_Y} className="val-social" fontSize="16" fontWeight="700">
+              @{xHandle.replace('@', '')}
+            </text>
+          </g>
         )}
 
-        {/* EMAIL */}
+        {/* EMAIL replacing printed label */}
         {location.trim() && (
-          <text x={EMAIL_X} y={SOCIAL_Y} className="val-social" fontSize="16" fontWeight="700">
-            {location}
-          </text>
+          <g id="email-replaced">
+            {/* Erase printed EMAIL text */}
+            <rect x="420" y="725" width="120" height="30" fill="#071b14" />
+            <text x={EMAIL_X} y={SOCIAL_Y} className="val-social" fontSize="16" fontWeight="700">
+              {location}
+            </text>
+          </g>
         )}
 
         {/* ===== LAYER 3: Photo in Circular Frame ===== */}
