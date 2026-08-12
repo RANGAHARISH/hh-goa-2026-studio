@@ -15,7 +15,6 @@ interface CanonicalSvgRendererProps {
 export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRendererProps>(
   ({ passData, mouseX = 0, mouseY = 0 }, ref) => {
     const {
-      format,
       fullName = '',
       role = '',
       builderTitle = '',
@@ -48,18 +47,9 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
     const cropOffsetX = ((cropPos?.x || 0) / 100) * 200;
     const cropOffsetY = ((cropPos?.y || 0) / 100) * 200;
 
-    // ViewBox Dimensions matching the 2 active modes:
-    // MODE 1: Profile Frame (pfp-frame) -> 1080 x 1080
-    // MODE 2: VIP Builder ID (builder-id) -> 1080 x 1440
-    let width = 1080;
-    let height = 1080;
-    if (format === 'builder-id') {
-      width = 1080;
-      height = 1440;
-    } else {
-      width = 1080;
-      height = 1080;
-    }
+    // Output Dimensions: 1080 x 1440 (VIP Builder Pass)
+    const width = 1080;
+    const height = 1440;
 
     return (
       <svg
@@ -77,170 +67,108 @@ export const CanonicalSvgRenderer = forwardRef<SVGSVGElement, CanonicalSvgRender
             .font-sans { font-family: 'Inter', system-ui, sans-serif; }
           `}</style>
 
-          {/* Exact Photo ClipPaths for the 2 modes */}
-          <clipPath id="photo-clip-pfp">
-            <circle cx="540" cy="540" r="230" />
-          </clipPath>
-
+          {/* Exact Photo ClipPath for VIP Builder Pass */}
           <clipPath id="photo-clip-id">
             <circle cx="540" cy="380" r="180" />
           </clipPath>
         </defs>
 
         {/* ------------------------------------------------------------------- */}
-        {/* MODE 1: PROFILE FRAME (1080 x 1080 Square Design)                    */}
+        {/* BUILDER ID / VIP PASS (1080 x 1440 Portrait Design)                  */}
         {/* ------------------------------------------------------------------- */}
-        {format === 'pfp-frame' && (
-          <g id="pfp-frame-template">
-            {/* SVG Design Template */}
-            <image
-              href="https://res.cloudinary.com/jpvad0av/image/upload/v1786516197/profile_frame.svg"
-              width="1080"
-              height="1080"
-              preserveAspectRatio="none"
-            />
+        <g id="builder-id-template">
+          {/* SVG Design Template */}
+          <image
+            href="https://res.cloudinary.com/jpvad0av/image/upload/v1786516199/vip_builder_pass.svg"
+            width="1080"
+            height="1440"
+            preserveAspectRatio="none"
+          />
 
-            {/* Photo Area inside SVG Group with clipPath */}
-            <g id="photo-area">
-              {photoUrl ? (
-                <image
-                  id="user-photo"
-                  href={photoUrl}
-                  x="310"
-                  y="310"
-                  width="460"
-                  height="460"
-                  clipPath="url(#photo-clip-pfp)"
-                  preserveAspectRatio="xMidYMin slice"
-                  transform={`translate(${cropOffsetX}, ${cropOffsetY}) scale(${cropScale})`}
-                  style={{ transformOrigin: '540px 540px' }}
-                />
-              ) : (
-                <g clipPath="url(#photo-clip-pfp)">
-                  <rect x="310" y="310" width="460" height="460" fill="#0c3827" />
-                  <text x="540" y="525" textAnchor="middle" fill="#ffe600" className="font-mono" fontSize="22" fontWeight="700">
-                    NO PHOTO UPLOADED
-                  </text>
-                  <text x="540" y="560" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="16">
-                    Upload photo in studio
-                  </text>
-                </g>
-              )}
-            </g>
-
-            {/* Dynamic Name & Title Overlay */}
-            <g id="pfp-text-area" transform="translate(0, 830)">
-              <text id="field-name-pfp" x="540" y="60" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="38" fontWeight="800" letterSpacing="3">
-                {displayName}
-              </text>
-              <text id="field-title-pfp" x="540" y="95" textAnchor="middle" fill="#ffe600" className="font-mono" fontSize="18" fontWeight="700" letterSpacing="3">
-                ✦ {displayTitle.toUpperCase()} ✦
-              </text>
-            </g>
-
-            {/* Holographic Foil Overlay */}
-            <HolographicFoil width={1080} height={1080} mouseX={mouseX} mouseY={mouseY} idSuffix="pfp-holo" />
-          </g>
-        )}
-
-        {/* ------------------------------------------------------------------- */}
-        {/* MODE 2: BUILDER ID / VIP PASS (1080 x 1440 Portrait Design)         */}
-        {/* ------------------------------------------------------------------- */}
-        {format === 'builder-id' && (
-          <g id="builder-id-template">
-            {/* SVG Design Template */}
-            <image
-              href="https://res.cloudinary.com/jpvad0av/image/upload/v1786516199/vip_builder_pass.svg"
-              width="1080"
-              height="1440"
-              preserveAspectRatio="none"
-            />
-
-            {/* Photo Area inside SVG Group with clipPath */}
-            <g id="photo-area">
-              {photoUrl ? (
-                <image
-                  id="user-photo"
-                  href={photoUrl}
-                  x="360"
-                  y="200"
-                  width="360"
-                  height="360"
-                  clipPath="url(#photo-clip-id)"
-                  preserveAspectRatio="xMidYMin slice"
-                  transform={`translate(${cropOffsetX}, ${cropOffsetY}) scale(${cropScale})`}
-                  style={{ transformOrigin: '540px 380px' }}
-                />
-              ) : (
-                <g clipPath="url(#photo-clip-id)">
-                  <rect x="360" y="200" width="360" height="360" fill="#0c3827" />
-                  <text x="540" y="370" textAnchor="middle" fill="#ffe600" className="font-mono" fontSize="20" fontWeight="700">
-                    NO PHOTO UPLOADED
-                  </text>
-                  <text x="540" y="405" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="15">
-                    Upload photo in studio
-                  </text>
-                </g>
-              )}
-            </g>
-
-            {/* Dynamic Name Banner Overlay */}
-            <text id="field-name-id" x="540" y="650" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="34" fontWeight="800" letterSpacing="3">
-              {displayName}
-            </text>
-
-            {/* Role Sub-Pill Overlay */}
-            <text id="field-role-id" x="540" y="710" textAnchor="middle" fill="#071b14" className="font-mono" fontSize="18" fontWeight="800" letterSpacing="2">
-              ⚡ {displayRole} ⚡
-            </text>
-
-            {/* 3 Dynamic Stats Grid Overlay */}
-            <g id="stats-grid">
-              <text id="field-builder-class" x="220" y="825" textAnchor="middle" fill="#071b14" className="font-serif" fontSize="20" fontWeight="800">
-                {displayTitle}
-              </text>
-              <text id="field-currently-shipping" x="540" y="825" textAnchor="middle" fill="#ff3b68" className="font-serif" fontSize="18" fontWeight="800">
-                {displayShipping}
-              </text>
-              <text id="field-twitter-handle" x="860" y="805" textAnchor="middle" fill="#071b14" className="font-mono" fontSize="14" fontWeight="700">
-                {displayXHandle}
-              </text>
-              <text id="field-location" x="860" y="835" textAnchor="middle" fill="#0c3827" className="font-sans" fontSize="13" fontWeight="600">
-                {displayLocation}
-              </text>
-              <text id="field-tech-stack" x="860" y="860" textAnchor="middle" fill="#0c3827" className="font-mono" fontSize="11" opacity="0.85">
-                [{displayTechStack.slice(0, 20)}]
-              </text>
-            </g>
-
-            {/* Bottom Row: Dynamic QR Code & Builder Bag */}
-            <g id="bottom-row">
-              <g id="qr-area" transform="translate(100, 950)">
-                <QrCodeSvg value={passUrl} size={150} x={0} y={0} />
-              </g>
-
-              <g id="bag-items" transform="translate(420, 965)">
-                <text id="field-bag-1" x="0" y="20" fill="#071b14" className="font-mono" fontSize="14" fontWeight="700">
-                  • {item1}
+          {/* Photo Area inside SVG Group with clipPath */}
+          <g id="photo-area">
+            {photoUrl ? (
+              <image
+                id="user-photo"
+                href={photoUrl}
+                x="360"
+                y="200"
+                width="360"
+                height="360"
+                clipPath="url(#photo-clip-id)"
+                preserveAspectRatio="xMidYMin slice"
+                transform={`translate(${cropOffsetX}, ${cropOffsetY}) scale(${cropScale})`}
+                style={{ transformOrigin: '540px 380px' }}
+              />
+            ) : (
+              <g clipPath="url(#photo-clip-id)">
+                <rect x="360" y="200" width="360" height="360" fill="#0c3827" />
+                <text x="540" y="370" textAnchor="middle" fill="#ffe600" className="font-mono" fontSize="20" fontWeight="700">
+                  NO PHOTO UPLOADED
                 </text>
-                <text id="field-bag-2" x="0" y="52" fill="#071b14" className="font-mono" fontSize="14" fontWeight="700">
-                  • {item2}
-                </text>
-                <text id="field-bag-3" x="0" y="84" fill="#071b14" className="font-mono" fontSize="14" fontWeight="700">
-                  • {item3}
+                <text x="540" y="405" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="15">
+                  Upload photo in studio
                 </text>
               </g>
+            )}
+          </g>
+
+          {/* Dynamic Name Banner Overlay */}
+          <text id="field-name-id" x="540" y="650" textAnchor="middle" fill="#ffffff" className="font-sans" fontSize="34" fontWeight="800" letterSpacing="3">
+            {displayName}
+          </text>
+
+          {/* Role Sub-Pill Overlay */}
+          <text id="field-role-id" x="540" y="710" textAnchor="middle" fill="#071b14" className="font-mono" fontSize="18" fontWeight="800" letterSpacing="2">
+            ⚡ {displayRole} ⚡
+          </text>
+
+          {/* 3 Dynamic Stats Grid Overlay */}
+          <g id="stats-grid">
+            <text id="field-builder-class" x="220" y="825" textAnchor="middle" fill="#071b14" className="font-serif" fontSize="20" fontWeight="800">
+              {displayTitle}
+            </text>
+            <text id="field-currently-shipping" x="540" y="825" textAnchor="middle" fill="#ff3b68" className="font-serif" fontSize="18" fontWeight="800">
+              {displayShipping}
+            </text>
+            <text id="field-twitter-handle" x="860" y="805" textAnchor="middle" fill="#071b14" className="font-mono" fontSize="14" fontWeight="700">
+              {displayXHandle}
+            </text>
+            <text id="field-location" x="860" y="835" textAnchor="middle" fill="#0c3827" className="font-sans" fontSize="13" fontWeight="600">
+              {displayLocation}
+            </text>
+            <text id="field-tech-stack" x="860" y="860" textAnchor="middle" fill="#0c3827" className="font-mono" fontSize="11" opacity="0.85">
+              [{displayTechStack.slice(0, 20)}]
+            </text>
+          </g>
+
+          {/* Bottom Row: Dynamic QR Code & Builder Bag */}
+          <g id="bottom-row">
+            <g id="qr-area" transform="translate(100, 950)">
+              <QrCodeSvg value={passUrl} size={150} x={0} y={0} />
             </g>
 
-            {/* Passport ID Text Overlay */}
-            <text id="field-pass-id" x="220" y="1175" fill="#071b14" className="font-mono" fontSize="22" fontWeight="800">
-              PASSPORT ID: {publicPassId}
-            </text>
-
-            {/* Holographic Foil Overlay */}
-            <HolographicFoil width={1080} height={1440} mouseX={mouseX} mouseY={mouseY} idSuffix="builder-holo" />
+            <g id="bag-items" transform="translate(420, 965)">
+              <text id="field-bag-1" x="0" y="20" fill="#071b14" className="font-mono" fontSize="14" fontWeight="700">
+                • {item1}
+              </text>
+              <text id="field-bag-2" x="0" y="52" fill="#071b14" className="font-mono" fontSize="14" fontWeight="700">
+                • {item2}
+              </text>
+              <text id="field-bag-3" x="0" y="84" fill="#071b14" className="font-mono" fontSize="14" fontWeight="700">
+                • {item3}
+              </text>
+            </g>
           </g>
-        )}
+
+          {/* Passport ID Text Overlay */}
+          <text id="field-pass-id" x="220" y="1175" fill="#071b14" className="font-mono" fontSize="22" fontWeight="800">
+            PASSPORT ID: {publicPassId}
+          </text>
+
+          {/* Holographic Foil Overlay */}
+          <HolographicFoil width={1080} height={1440} mouseX={mouseX} mouseY={mouseY} idSuffix="builder-holo" />
+        </g>
       </svg>
     );
   }

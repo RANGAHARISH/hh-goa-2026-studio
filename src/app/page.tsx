@@ -14,7 +14,7 @@ import { PublishPassModal } from '@/components/studio/PublishPassModal';
 
 const INITIAL_PASS_DATA: PassData = {
   publicPassId: 'HHGOA-2026-7757',
-  format: 'pfp-frame',
+  format: 'builder-id',
   fullName: '',
   role: '',
   builderTitle: '',
@@ -56,7 +56,7 @@ export default function PassStudioPage() {
       const saved = localStorage.getItem('hh_goa_pass_draft');
       if (saved) {
         const parsed = JSON.parse(saved);
-        setPassData((prev) => ({ ...prev, ...parsed, format: parsed.format === 'boarding-pass' ? 'pfp-frame' : parsed.format }));
+        setPassData((prev) => ({ ...prev, ...parsed, format: 'builder-id' }));
       } else {
         setPassData((prev) => ({ ...prev, publicPassId: generatePassId() }));
       }
