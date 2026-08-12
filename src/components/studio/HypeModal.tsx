@@ -1,110 +1,64 @@
 'use client';
 
-import React, { useState } from 'react';
-import confetti from 'canvas-confetti';
-import { Flame, X, RefreshCw, Zap, PartyPopper } from 'lucide-react';
+import React from 'react';
+import { Flame, X } from 'lucide-react';
 
 interface HypeModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const GOA_BUILDER_PUNS = [
-  "Zero-dependency chaos on Vagator Beach! 🌴⚡",
-  "Deploying microservices straight to the Arabian Sea! 🌊💻",
-  "Cold brews, hot fixes, and chai-fueled commits! ☕🔥",
-  "Terminal surfers catching the highest bandwith waves! 🏄‍♂️🚀",
-  "Fictional builder government stamp of approval granted! 📜✨",
-  "Shipping production code before the sunset cocktail hour! 🍹🌅",
-  "Caching rad vibes & invalidating beach deadlines! ⚡🌴",
-];
-
 export const HypeModal: React.FC<HypeModalProps> = ({ isOpen, onClose }) => {
-  const [hypeLevel, setHypeLevel] = useState(88);
-  const [punIndex, setPunIndex] = useState(0);
-
   if (!isOpen) return null;
 
-  const handleSpinHype = () => {
-    const nextLevel = Math.min(100, Math.max(70, Math.floor(Math.random() * 30) + 75));
-    setHypeLevel(nextLevel);
-    setPunIndex((prev) => (prev + 1) % GOA_BUILDER_PUNS.length);
-
-    try {
-      confetti({
-        particleCount: 50,
-        spread: 50,
-        origin: { y: 0.5 },
-      });
-    } catch (e) {}
-  };
-
-  const getHypeBadge = () => {
-    if (hypeLevel >= 95) return { text: '🔥 FULL SEND OVERDRIVE', color: 'text-red-400 bg-red-950/80 border-red-500' };
-    if (hypeLevel >= 85) return { text: '🚀 WARP SPEED SHIPPING', color: 'text-[#ffe600] bg-yellow-950/80 border-[#ffe600]' };
-    return { text: '🌴 TROPICAL CHILL & BUILD', color: 'text-emerald-400 bg-emerald-950/80 border-emerald-500' };
-  };
-
-  const badge = getHypeBadge();
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-      <div className="bg-[#071b14] border-2 border-[#ffe600] rounded-3xl p-6 max-w-md w-full text-white shadow-2xl relative space-y-5">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in select-none">
+      <div className="bg-[#052e1b] border-2 border-[#ffe600] rounded-3xl p-4 sm:p-6 max-w-3xl w-full text-white shadow-2xl relative space-y-4 overflow-hidden">
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 text-emerald-400 hover:text-white rounded-full bg-[#0c3827]"
+          className="absolute top-4 right-4 z-10 p-2 text-emerald-400 hover:text-white rounded-full bg-black/60 border border-[#ffe600]/40 transition-all hover:scale-110"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Modal Header */}
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#ff3b68] to-[#ffe600] flex items-center justify-center text-[#0a231a]">
-            <Flame className="w-7 h-7" />
+        <div className="flex items-center gap-3 pr-10">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#ff3b68] to-[#ffe600] flex items-center justify-center text-[#052e1b]">
+            <Flame className="w-6 h-6 animate-pulse" />
           </div>
           <div>
-            <h2 className="text-2xl font-black font-serif text-white">CHECK THE HYPE</h2>
-            <p className="text-xs font-mono text-[#ffe600]">HH GOA 2026 OFFICIAL HYPE METER</p>
+            <h2 className="text-xl sm:text-2xl font-extrabold font-serif text-white tracking-wide">
+              HACKER HOUSE GOA 2026 PRE-HYPE
+            </h2>
+            <p className="text-xs font-mono text-[#ffe600]">OFFICIAL TEASER VIDEO • BUILD IN GOA</p>
           </div>
         </div>
 
-        {/* Animated Gauge Bar */}
-        <div className="space-y-2 bg-[#0c3827] p-4 rounded-2xl border border-[#ffe600]/20">
-          <div className="flex items-center justify-between font-mono text-xs">
-            <span className="text-emerald-300">HYPE INTENSITY</span>
-            <span className="text-[#ffe600] font-bold text-base">{hypeLevel}%</span>
-          </div>
-          <div className="h-4 w-full bg-black/60 rounded-full overflow-hidden p-0.5 border border-[#ffe600]/30">
-            <div
-              className="h-full bg-gradient-to-r from-[#ffe600] via-[#ff3b68] to-[#00ffcc] rounded-full transition-all duration-500"
-              style={{ width: `${hypeLevel}%` }}
-            />
-          </div>
-          <div className="text-center pt-1">
-            <span className={`inline-block px-3 py-1 rounded-full text-xs font-mono font-bold border ${badge.color}`}>
-              {badge.text}
-            </span>
-          </div>
+        {/* Cloudinary Prehype Video Player Container */}
+        <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-[#ffe600]/30 shadow-2xl">
+          <video
+            src="https://res.cloudinary.com/jpvad0av/video/upload/v1786528838/Prehype_video.mp4"
+            controls
+            autoPlay
+            playsInline
+            className="w-full h-full object-contain"
+          >
+            Your browser does not support HTML5 video playback.
+          </video>
         </div>
 
-        {/* Pun Generator Box */}
-        <div className="bg-[#0f382a] p-4 rounded-2xl border border-emerald-500/30 text-center space-y-2">
-          <span className="text-[10px] font-mono text-[#ffe600] tracking-widest uppercase">
-            ✦ GOAN BUILDER PROVERB ✦
-          </span>
-          <p className="font-serif italic text-base text-emerald-100 leading-snug">
-            "{GOA_BUILDER_PUNS[punIndex]}"
-          </p>
+        {/* Bottom Tagline & Actions */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#ffe600]/20 font-mono text-xs text-emerald-200/80">
+          <span>🔥 PRE-HYPE TEASER</span>
+          <span className="text-[#ffe600] font-bold">#FrameInGoa</span>
+          <button
+            onClick={onClose}
+            className="px-4 py-1.5 rounded-lg bg-[#ffe600] text-[#052e1b] font-bold font-sans hover:bg-[#ffd700] transition-all"
+          >
+            Close & Start Generating
+          </button>
         </div>
-
-        {/* Action Button */}
-        <button
-          onClick={handleSpinHype}
-          className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#ffe600] to-[#ff3b68] text-[#0a231a] font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 hover:opacity-90 transition-all shadow-lg"
-        >
-          <PartyPopper className="w-5 h-5" /> BOOST HYPE LEVEL!
-        </button>
       </div>
     </div>
   );
