@@ -67,13 +67,12 @@ export const ActionToolbar: React.FC<ActionToolbarProps> = ({
     }
 
     const userName = passData.fullName.trim() || 'Harish';
-    const tweetText = `🌴 Goa, but make it builder mode.
-Just got my Hacker Goa House Builder Card 👀🔥
-👤 ${userName}
-From writing code to building things in Goa, ready to build, ship & meet some crazy talented builders. 🚀🌊
-Want your own Hacker Goa House Builder Card? 👉 https://hh-goa-2026-studio-lovat.vercel.app/
-See you in Goa. Let’s build something worth remembering. 🌴💻
-#FrameInGoa #HHGoa2026 #HackerHouseGoa #BuildInGoa #Builders #Goa`;
+    const passId = passData.publicPassId || 'HH-GOA-2782';
+    const tweetText = `🌴 Just got my Hacker Goa House Builder Card!
+👤 ${userName} 🪪 #${passId}
+Ready to build, ship & connect with builders in Goa. 🚀
+Get yours: https://hhgoa-own-id-card.vercel.app
+#FrameInGoa #HHGoa2026`;
 
     const shareRes = await shareToX({
       title: 'HH Goa 2026 Builder Card',
