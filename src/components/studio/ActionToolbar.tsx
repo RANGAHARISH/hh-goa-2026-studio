@@ -56,21 +56,58 @@ export const ActionToolbar: React.FC<ActionToolbarProps> = ({
 
   const handlePostOnX = async () => {
     let imageBlob: Blob | undefined;
+    let imageBase64: string | undefined;
+    
     if (svgRef.current) {
       try {
         const { exportSvgToCanvas } = await import('@/lib/export-engine');
         const res = await exportSvgToCanvas(svgRef.current, 2);
         imageBlob = res.blob;
+
+        // Convert blob to base64 for API upload
+        imageBase64 = await new Promise<string>((resolve) => {
+          const reader = new FileReader();
+          reader.onloadend = () => resolve(reader.result as string);
+          reader.readAsDataURL(res.blob);
+        });
       } catch (e) {
         // ignore
       }
     }
 
     const userName = passData.fullName.trim() || 'Harish';
+    const passId = passData.publicPassId || 'HH-GOA-2782';
+
+    // Upload to local JSON/PNG API store before sharing
+    try {
+      await fetch('/api/passes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          publicPassId: passId,
+          fullName: passData.fullName || 'Harish',
+          role: passData.role,
+          builderTitle: passData.builderTitle,
+          shippingStatus: passData.shippingStatus,
+          techStack: passData.techStack,
+          xHandle: passData.xHandle,
+          location: passData.location,
+          photoUrl: passData.photoUrl,
+          cropPos: passData.cropPos,
+          imageBase64,
+        }),
+      });
+    } catch (e) {
+      // ignore
+    }
+
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://hhgoa-own-id-card.vercel.app';
+    const shareUrl = `${origin}/pass/${passId}`;
+
     const tweetText = `🌴 Goa, but in builder mode.
 Just got my Hacker Goa House Builder Card 👀🔥 👤 ${userName}
 Ready to build, ship & connect with amazing builders in Goa. 🚀🌊
-Get yours: https://hhgoa-own-id-card.vercel.app
+Get yours: ${shareUrl}
 #FrameInGoa #HHGoa2026`;
 
     const shareRes = await shareToX({

@@ -1,15 +1,28 @@
-'use client';
-
-import React, { use } from 'react';
-import Link from 'next/link';
-import { ShieldCheck, CheckCircle2, ArrowRight, Share2, Stamp } from 'lucide-react';
-import { CanonicalSvgRenderer } from '@/components/renderer/CanonicalSvgRenderer';
+import React from 'react';
+import fs from 'fs';
+import path from 'path';
+import { Metadata } from 'next';
+import { PublicPassClient } from './PublicPassClient';
 import { PassData } from '@/types/pass';
 
-export default function PublicPassPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = use(params);
+interface PageProps {
+  params: Promise<{ id: string }>;
+}
 
-  const mockPassData: PassData = {
+// Fetch pass data directly on the server from the local JSON store
+function getPassData(id: string): PassData {
+  try {
+    const filePath = path.join(process.cwd(), 'public', 'uploads', `${id}.json`);
+    if (fs.existsSync(filePath)) {
+      const data = fs.readFileSync(filePath, 'utf-8');
+      return JSON.parse(data);
+    }
+  } catch (e) {
+    // ignore
+  }
+
+  // Fallback default mockup data
+  return {
     publicPassId: id,
     format: 'builder-id',
     fullName: 'VERIFIED GOA BUILDER',
@@ -26,51 +39,53 @@ export default function PublicPassPage({ params }: { params: Promise<{ id: strin
     techStack: 'Next.js, TypeScript, Solidity',
     beachBagItems: ['Coconut', 'VS Code', 'Lo-Fi Beats'],
     photoUrl: '',
-    cropPos: { x: 0, y: 0, zoom: 1 },
+    cropPos: { x: 0, y: 0, zoom: 0.95 },
     isGenerated: true,
     issuedAt: '28-31 OCT 2026',
     rarityTier: 'LEGENDARY',
     securityClearance: 'CORE ARCHITECT',
     teamMembers: [],
   };
+}
 
-  return (
-    <div className="min-h-screen bg-[#071b14] text-white flex flex-col items-center justify-center p-4 font-sans">
-      <div className="max-w-xl w-full bg-[#0a231a] border-2 border-[#ffe600] rounded-3xl p-6 shadow-2xl space-y-6">
-        {/* Verification Status Header */}
-        <div className="flex items-center justify-between border-b border-[#ffe600]/20 pb-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-400/40 flex items-center justify-center">
-              <CheckCircle2 className="w-6 h-6" />
-            </div>
-            <div>
-              <h1 className="text-lg font-black text-white font-mono">OFFICIAL PASS VERIFIED</h1>
-              <p className="text-xs font-mono text-[#ffe600]">BUILDER GOVERNMENT OF GOA</p>
-            </div>
-          </div>
-          <span className="font-mono text-xs text-white bg-[#ff3b68] px-2.5 py-1 rounded-full font-bold">
-            {id}
-          </span>
-        </div>
+// Generate dynamic OpenGraph tags so Twitter renders the image card automatically
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { id } = await params;
+  const passData = getPassData(id);
+  const title = `${passData.fullName} | Hacker Goa House Builder Card`;
+  const description = `🌴 Goa, but in builder mode. Just got my Hacker Goa House Builder Card 👀🔥`;
+  
+  // Set the dynamic share image URL pointing to the uploaded PNG on this server
+  const imageUrl = `https://hh-goa-2026-studio-lovat.vercel.app/uploads/${id}.png`;
 
-        {/* Pass Graphic Card Preview */}
-        <div className="rounded-2xl overflow-hidden shadow-xl border border-[#ffe600]/30">
-          <CanonicalSvgRenderer passData={mockPassData} />
-        </div>
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: 'website',
+      images: [
+        {
+          url: imageUrl,
+          width: 1536,
+          height: 1024,
+          alt: `${passData.fullName} Builder Card`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [imageUrl],
+    },
+  };
+}
 
-        {/* Call to Action to Create Own Pass */}
-        <div className="text-center pt-2 space-y-3">
-          <p className="text-xs font-mono text-emerald-200">
-            Build in Goa, ship from paradise. Create your official HH Goa 2026 Builder Passport now!
-          </p>
-          <Link
-            href="/"
-            className="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-[#ffe600] text-[#0a231a] font-extrabold text-sm uppercase tracking-wider hover:bg-[#ffd700] transition-all shadow-lg"
-          >
-            Create Your Goa Frame & Passport <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
+export default async function PublicPassPage({ params }: PageProps) {
+  const { id } = await params;
+  const passData = getPassData(id);
+
+  return <PublicPassClient id={id} initialPassData={passData} />;
 }
